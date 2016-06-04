@@ -19,14 +19,14 @@ from part 2 if they don't come to part 1, provided that they plan to follow alon
 on the screen and participate in discussions. Running analyses on their own laptop would be
 challenging without time for software installation and basics on networks (covered in part 1).
 
-- [requirements](https://github.com/cecileane/PhyloNetworksTutorial/wiki/Workshop-Requirements)
-- [overview](https://github.com/cecileane/PhyloNetworksTutorial/wiki/Overview)
-- [example data](https://github.com/cecileane/PhyloNetworksTutorial/wiki/Example-Data)
+- [requirements](https://github.com/crsl4/PhyloNetworks.jl/wiki/Workshop-Requirements)
+- [overview](https://github.com/crsl4/PhyloNetworks.jl/wiki/Overview)
+- [example data](https://github.com/crsl4/PhyloNetworks.jl/wiki/Example-Data)
   to download
-- [TICR pipeline](https://github.com/cecileane/PhyloNetworksTutorial/wiki/TICR:-from-alignments-to-quartet-concordance-factors):
+- [TICR pipeline](https://github.com/crsl4/PhyloNetworks.jl/wiki/TICR:-from-alignments-to-quartet-concordance-factors):
   from sequences to quartet concordance factors
   (CFs, proportion of genes having a particular history)
-- [PhyloNetworks](https://github.com/cecileane/PhyloNetworksTutorial/wiki/PhyloNetworks:-estimate-&-plot-phylogenetic-networks):
+- [PhyloNetworks](https://github.com/crsl4/PhyloNetworks.jl/wiki/PhyloNetworks:-estimate-&-plot-phylogenetic-networks):
   from quartet CFs or gene trees to phylogenetic networks
-- [TICR test](https://github.com/cecileane/PhyloNetworksTutorial/wiki/TICR-test:-tree-versus-network%3F):
+- [TICR test](https://github.com/crsl4/PhyloNetworks.jl/wiki/TICR-test:-tree-versus-network%3F):
   is a population tree with ILS sufficient (vs network)?
