@@ -14,5 +14,7 @@ PhyloNetworks Workshop
   from quartet CFs or gene trees to phylogenetic networks
   - [Introduction](https://github.com/crsl4/PhyloNetworks.jl/wiki/Introduction)
   - [SNaQ](https://github.com/crsl4/PhyloNetworks.jl/wiki/SNaQ)
+  - [Choice of h](https://github.com/crsl4/PhyloNetworks.jl/wiki/Choice-of-number-of-hybridization)
+  - [Bootstrap analysis](https://github.com/crsl4/PhyloNetworks.jl/wiki/Bootstrap-analysis)
 - [TICR test](https://github.com/crsl4/PhyloNetworks.jl/wiki/TICR-test:-tree-versus-network%3F):
   is a population tree with ILS sufficient (vs network)?
