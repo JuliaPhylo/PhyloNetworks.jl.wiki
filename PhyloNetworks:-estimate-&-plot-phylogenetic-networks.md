@@ -49,3 +49,9 @@ read/write networks: extended Newick format
 Recall that in parenthetical format, internal nodes can have a name:
 <br><img src="screenshots/intNode.png" width="403">
 
+To represent networks in parenthetical format, we simply need to split
+the hybrid node into two nodes with the same name:
+<br><img src="screenshots/netNewick.png" width="403">
+
+By convention, the hybrid tag is `# + H,LGT,R + number`, and the minor
+hybrid edge leads to a leaf.
