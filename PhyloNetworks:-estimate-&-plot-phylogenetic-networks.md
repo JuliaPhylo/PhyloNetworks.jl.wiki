@@ -47,5 +47,5 @@ read/write networks: extended Newick format
 -------------------------------------------
 
 Recall that in parenthetical format, internal nodes can have a name:
-<br><img src="screenshots/intNode.eps" width="403">
+<br><img src="screenshots/intNode.png" width="403">
 
