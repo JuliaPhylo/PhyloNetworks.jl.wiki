@@ -12,5 +12,6 @@ PhyloNetworks Workshop
   - [RAxML & ASTRAL](https://github.com/crsl4/PhyloNetworks.jl/wiki/Gene-Trees:-RAxML)
 - [PhyloNetworks](https://github.com/crsl4/PhyloNetworks.jl/wiki/PhyloNetworks:-estimate-&-plot-phylogenetic-networks):
   from quartet CFs or gene trees to phylogenetic networks
+  - [Introduction](https://github.com/crsl4/PhyloNetworks.jl/wiki/Introduction)
 - [TICR test](https://github.com/crsl4/PhyloNetworks.jl/wiki/TICR-test:-tree-versus-network%3F):
   is a population tree with ILS sufficient (vs network)?

@@ -6,8 +6,8 @@ explicit phylogenetic networks
 (need to add explanation here: explicit vs implicit,
 unrooted-semidirected, root and hybrid edges)
 
-introduction
-------------
+Julia and PhyloNetworks
+-----------------------
 
 PhyloNetworks is a Julia package for phylogenetic networks with
 functions like
