@@ -27,6 +27,11 @@ Read the data into Julia:
 buckyCF = readTableCF("bucky-output/1_seqgen.CFs.csv")
 tre = readTopology("bucky-output/1_seqgen.QMC.tre")
 ```
+or
+```julia
+raxmlCF = readTrees2CF("raxml/besttrees.tre", writeTab=false, writeSummary=false)
+astraltree = readMultiTopology("astral/astral.tre")[102] # main tree with BS as node labels
+```
 
 Estimate best network for `hmax` number of hybridizations, and `run=10` by default.
 ```julia

@@ -3,3 +3,6 @@
   PhyloNetworks: read/write/plot/root networks.
 - [SNaQ](https://github.com/crsl4/PhyloNetworks.jl/wiki/SNaQ): maximum
   pseudolikelihood estimation of networks.
+- [Choice of number of
+  hybridizations](https://github.com/crsl4/PhyloNetworks.jl/wiki/Choice-of-number-of-hybridizations)
+- [Bootstrap analysis](https://github.com/crsl4/PhyloNetworks.jl/wiki/Bootstrap-analysis)
