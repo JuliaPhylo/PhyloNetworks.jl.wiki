@@ -1,11 +1,38 @@
-general instructions [here](https://github.com/crsl4/PhyloNetworks.jl/blob/master/README.md)
+General instructions [here](https://github.com/crsl4/PhyloNetworks.jl/blob/master/README.md)
+
+PhyloNetworks is a Julia package for phylogenetic networks with
+functions like read/write networks in parenthetical format, plot
+networks, change the root, estimate the maximum pseudolikelihood
+network, do bootstrap analysis and summary of bootstrap results on
+networks.
+
+Why Julia? Julia is a high-level and interactive programming language
+(like R or Matlab), but it is also high-performance (like C). You can
+open Julia from the terminal (if you included the julia executable to
+your PATH, see
+[requirements](https://github.com/crsl4/PhyloNetworks.jl/wiki/Workshop-Requirements))
+or with the app.
+
+We suggest to update the Julia packages regularly: `Pkg.update()`, but
+be careful of the "build status"
+[here](https://github.com/crsl4/PhyloNetworks.jl/blob/master/README.md).
+`Pkg.update()` will update to the latest registered version, but you
+can also unregistered changes. More details
+[here](https://github.com/crsl4/PhyloNetworks.jl/blob/master/README.md).
+
+Inside Julia, you can use the PhyloNetworks package with 
+```julia
+using PhyloNetworks
+```
+
 
 To change the directory used by julia in a session, say to a folder named
 "tutorial" in your "Desktop", you have 2 options.
 
 - quit your session, navigate to the directory and restart julia there.
 - or change the working directory within your Julia session like this
-
-        homedir()  # just to show the command homedir() to extract the path to your home directory
-        cd("$(homedir())/Desktop/tutorial") # changes the working directory
-        pwd()      # just to check: print working directory
+```julia
+homedir()  # just to show the command homedir() to extract the path to your home directory
+cd("$(homedir())/Desktop/tutorial") # changes the working directory
+pwd()      # just to check: print working directory
+```
