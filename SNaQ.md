@@ -59,9 +59,6 @@ Output files
   hybrid node inside each cycle (because of identifiabiliy issues).
 <br><img src="screenshots/networks.png" width="403">
 
-Example of networks in .networks file:
-<br><img src="screenshots/directionID.png" width="403">
-
 - .log file: description of each run, convergence criterion, seed information
 <br><img src="screenshots/log.png" width="403">
 
