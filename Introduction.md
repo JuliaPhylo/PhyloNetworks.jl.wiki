@@ -1,6 +1,6 @@
 General instructions [here](https://github.com/crsl4/PhyloNetworks.jl/blob/master/README.md)
 
-explicit phylogenetic networks
+Explicit phylogenetic networks
 ------------------------------
 
 (need to add explanation here: explicit vs implicit,
@@ -49,7 +49,7 @@ cd("$(homedir())/Desktop/tutorial") # changes the working directory
 pwd()      # just to check: print working directory
 ```
 
-read/write networks: extended Newick format
+Read/write networks: extended Newick format
 -------------------------------------------
 
 Recall that in parenthetical format, internal nodes can have a name:
@@ -75,7 +75,7 @@ writeTopology(net)
 NOTE: the first time you run a function in Julia, it is compiled. So,
 it is slow. Subsequent runs of the function are faster.
 
-plot and root networks
+Plot/root networks
 ----------------------
 
 `net` is a Julia object that can be manipulated inside Julia. For

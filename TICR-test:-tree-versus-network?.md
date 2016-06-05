@@ -24,7 +24,7 @@ Next, load phylolm (repeat at each new session):
 library(phylolm)
 ```
 
-reading the data
+Reading the data
 ----------------
 
 Let's now read the data: the quartet concordance factors estimated from the sequences.
@@ -57,7 +57,7 @@ We also need to make sure that taxon names are interpreted as names rather than 
 6     10     12      8     15 0.231126667 0.72830333 0.040570000
 ```
 
-reading the tree
+Reading the tree
 ----------------
 
 We also read in the species tree to be tested. This tree needs to have branch
@@ -85,7 +85,7 @@ Node labels:
 Rooted; includes branch lengths.
 
 > plot(astraltree)
-Error in .nodeDepthEdgelength(Ntip, Nnode, z$edge, Nedge, z$edge.length) : 
+Error in .nodeDepthEdgelength(Ntip, Nnode, z$edge, Nedge, z$edge.length) :
   NA/NaN/Inf in foreign function call (arg 6)
 > plot(astraltree, use.edge.length=F) # no problem!
 > edgelabels(round(astraltree$edge.length,3))
@@ -116,7 +116,7 @@ Both trees have the same topology. They differ a bit in branch lengths.
 Below we use the astral tree only, but feel tree to repeat with the snaq tree
 to see if results are robust to estimation error in branch lengths.
 
-preliminary calculations
+Preliminary calculations
 ------------------------
 
 This is to learn which edges are along the internal path
@@ -132,7 +132,7 @@ calculating matrix of edges spanned by each quartet... done.
  [1]  1  2  4  5  7  9 12 14 17 18 21 23     # in coalescent units
 ```
 
-test of the coalescent on the tree
+Test of the coalescent on the tree
 ----------------------------------
 
 This is a goodness-of-fit test, assuming that the given branch lengths (in coalescent
@@ -178,7 +178,7 @@ resF[1:9] # a single edge remains: #7, to clade 8-10
 ```
 -->
 
-detecting taxa involved in potential reticulations
+Detecting taxa involved in potential reticulations
 --------------------------------------------------
 
 Looking at the outlier 4-taxon sets can point us to taxa that do not fit the
