@@ -1,16 +1,22 @@
 General instructions [here](https://github.com/crsl4/PhyloNetworks.jl/blob/master/README.md)
 
+explicit phylogenetic networks
+------------------------------
+
+(need to add explanation here: explicit vs implicit,
+unrooted-semidirected, root and hybrid edges)
+
 introduction
 ------------
 
 PhyloNetworks is a Julia package for phylogenetic networks with
-functions like 
+functions like
 
-- read/write networks in parenthetical format, 
-- plot networks, 
-- change the root, 
-- estimate the maximum pseudolikelihood network, 
-- do bootstrap analysis, and 
+- read/write networks in parenthetical format,
+- plot networks,
+- change the root,
+- estimate the maximum pseudolikelihood network,
+- do bootstrap analysis, and
 - summary of bootstrap results on networks.
 
 Why Julia? Julia is a high-level and interactive programming language
@@ -27,7 +33,7 @@ be careful of the "build status"
 can also get unregistered changes. More details
 [here](https://github.com/crsl4/PhyloNetworks.jl/blob/master/README.md).
 
-Inside Julia, you can use the PhyloNetworks package with 
+Inside Julia, you can use the PhyloNetworks package with
 ```julia
 using PhyloNetworks
 ```
@@ -55,3 +61,42 @@ the hybrid node into two nodes with the same name:
 
 By convention, the hybrid tag is `# + H,LGT,R + number`, and the minor
 hybrid edge leads to a leaf.
+
+Thus, we get: `(((A,(B)#H1),(C,#H1)),D);`. We can write inheritance
+probabilities in the parenthetical format: `(C,#H1) : branch length :
+bootstrap support : inheritance probability`.
+
+In Julia:
+```julia
+net = readTopology("(((A,(B)#H1),(C,#H1)),D);")
+writeTopology(net)
+```
+
+NOTE: the first time you run a function in Julia, it is compiled. So,
+it is slow. Subsequent runs of the function are faster.
+
+plot and root networks
+----------------------
+
+`net` is a Julia object that can be manipulated inside Julia. For
+example, you can plot it with:
+
+```julia
+plot(net)
+p=plot(net)
+using Gadfly
+draw(PDF("myplot.pdf",4inch,4inch),p)
+```
+
+We can also change the root placement to a different edge or node. For
+this, we need to know the edge/node number, but we get this
+information if we plot it:
+
+```julia
+plot(net, showEdgeNumber=true)
+rootonedge!(net,1)
+plot(net)
+```
+
+WARNING: we need to be careful with the placement of the root, because
+it should agree with the direction of the hybrid edges.
