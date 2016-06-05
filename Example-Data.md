@@ -14,7 +14,7 @@ and the links to the tarball do not work yet. Check back later.)**
 These tutorial files are organized in a directory `data_results/` that has:
 - 6 example data sets, with a separate directory for each.
   These are all simulated data, for which we know the true network.
-  
+
   - 1 data set has 15 taxa.
   - 5 data sets have 6 taxa, to run fast during the tutorial. Among those,
     4 were generated under a network with 1 reticulation and different numbers of genes
@@ -33,7 +33,7 @@ Within each dataset folder, you will find several directories:
   data set has 1000 genes).
   All the other folders and files can be recreated using the scripts. The main results files
   are provided, though, to allow participants to pick up the tutorial at any step.
-- `bucky/`: contains the main output file from running MrBayes + BUCKy, which is a table
+- `bucky-output/`: contains the main output file from running MrBayes + BUCKy, which is a table
   listing quartet concordance factors (CFs). Also contains a file with the species estimated
   from quartet CFs using Quartet MaxCut.
 - `raxml/`: contains one file with all the best RAxML trees, one for each gene;

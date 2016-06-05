@@ -1,5 +1,3 @@
-General instructions [here](https://github.com/crsl4/PhyloNetworks.jl/blob/master/README.md)
-
 Explicit phylogenetic networks
 ------------------------------
 
@@ -20,9 +18,11 @@ functions like
 - summary of bootstrap results on networks.
 
 Why Julia? Julia is a high-level and interactive programming language
-(like R or Matlab), but it is also high-performance (like C). You can
-open Julia from the terminal (if you included the julia executable to
-your PATH, see
+(like R or Matlab), but it is also high-performance (like C). Also,
+Julia allows for collaborations in an easy way through Github.
+
+You can open Julia from the terminal (if you included the julia
+executable to your PATH, see
 [requirements](https://github.com/crsl4/PhyloNetworks.jl/wiki/Workshop-Requirements))
 or with the app.
 
@@ -48,6 +48,10 @@ homedir()  # just to show the command homedir() to extract the path to your home
 cd("$(homedir())/Desktop/tutorial") # changes the working directory
 pwd()      # just to check: print working directory
 ```
+
+If you are going to use the example data, make sure you are inside the
+folder `baseline.gamma0.3_n300`. If you are using your own data, make
+sure that you are in the folder where that data is.
 
 Read/write networks: extended Newick format
 -------------------------------------------
