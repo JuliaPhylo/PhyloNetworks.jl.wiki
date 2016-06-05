@@ -27,7 +27,7 @@ Please install these, prior to the workshop:
 
 - [PhyloNetworks](https://github.com/crsl4/PhyloNetworks.jl) package (for network estimation).
   To install it, simply open Julia (open the app or type `julia` on the command line)
-  and do this: `Pkg.add(PhyloNetworks)`.
+  and do this: `Pkg.add("PhyloNetworks")`.
 
 - [R](https://cran.r-project.org) (for TICR test)
 
