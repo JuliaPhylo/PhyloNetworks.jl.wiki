@@ -1,8 +1,13 @@
 Explicit phylogenetic networks
 ------------------------------
 
-(need to add explanation here: explicit vs implicit,
-unrooted-semidirected, root and hybrid edges)
+Explicit networks have a biological interpretation: main evolutionary
+history is depicted by the "major tree"; internal nodes represent
+ancestral species; account for ILS and gene tree estimation error.
+<br><img src="screenshots/explicit.png" width="403">
+
+Unlike implicit networks that do not account for ILS or gene tree estimation error, and cannot be interpreted biologically.
+<br><img src="screenshots/implicit.png" width="403">
 
 Julia and PhyloNetworks
 -----------------------
