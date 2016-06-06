@@ -62,7 +62,7 @@ We study the relationship of three types of clades:
 - hybrid clade: hardwired cluster (descendants) of either hybrid edge
 - major sister clade: hardwired cluster of the sibling edge of the major hybrid edge
 - minor sister clade: hardwired cluster of the sibling edge of the minor hybrid edge
-<br><img src="screenshots/bootstrapHybrid.png" width="403">
+<br><img src="screenshots/hybridBSexplain.png" width="403">
 
 We compute frequencies for clades being the hybrid clade (with
 accompanying sister clades), and being sister clades (major or
@@ -90,7 +90,10 @@ Bootstrap support for the full reticulation relationships in the network, one at
 ```julia
 plot(net1, nodeLabel=BSn[[:hybridnode,:BS_hybrid_samesisters]])
 ```
+<br><img src="screenshots/hybridBS.png" width="403">
+
 Bootstrap support for hybrid clades, shown on the parent edge of each node with positive hybrid support
 ```julia
 plot(net1, edgeLabel=BSn[BSn[:BS_hybrid].>0, [:edge,:BS_hybrid]])
 ```
+<br><img src="screenshots/hybridClade.png" width="403">

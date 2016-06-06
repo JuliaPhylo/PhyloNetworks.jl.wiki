@@ -55,7 +55,7 @@ pwd()      # just to check: print working directory
 ```
 
 If you are going to use the example data, make sure you are inside the
-folder `baseline.gamma0.3_n300`. If you are using your own data, make
+folder `baseline.gamma0.3_n30`. If you are using your own data, make
 sure that you are in the folder where that data is.
 
 Read/write networks: extended Newick format
