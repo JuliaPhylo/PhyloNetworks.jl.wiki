@@ -106,7 +106,7 @@ Recall:
 ```julia
 vnet = readMultiTopology("snaq/net1.networks")
 ```
-- Level-1 assumption: maybe no more hybridizations can be added if
+- Level-1 assumption: no intersecting cycles, so maybe no more hybridizations can be added if
   number of taxa is small
 <br><img src="screenshots/level1.png" width="403">
 - The bigger the network to estimate, the more genes are needed (compare bootstrap results between 30 genes and 300 genes).
