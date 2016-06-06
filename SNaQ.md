@@ -25,11 +25,19 @@ SNaQ estimates unrooted explicit networks with a maximum pseudolikelihood approa
 Read the data into Julia:
 ```julia
 buckyCF = readTableCF("bucky-output/1_seqgen.CFs.csv")
-tre = readTopology("bucky-output/1_seqgen.QMC.tre")
 ```
 or
 ```julia
 raxmlCF = readTrees2CF("raxml/besttrees.tre", writeTab=false, writeSummary=false)
+```
+For the starting topology, the Quartet MaxCut tree is saved in one
+file, whereas the ASTRAL tree es saved at the end of a list of
+bootstrap trees:
+```julia
+tre = readTopology("bucky-output/1_seqgen.QMC.tre")
+```
+or
+```julia
 astraltree = readMultiTopology("astral/astral.tre")[102] # main tree with BS as node labels
 ```
 
