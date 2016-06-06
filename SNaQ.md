@@ -53,6 +53,7 @@ We can see the estimated networks with plot:
 plot(net0)
 plot(net1)
 plot(net2)
+plot(net1, showGamma=true)
 ```
 <br><img src="screenshots/net1.png" width="403">
 
