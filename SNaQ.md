@@ -46,6 +46,10 @@ plot(net0)
 plot(net1)
 plot(net2)
 ```
+<br><img src="screenshots/net1.png" width="403">
+
+The hybrid edges are displayed in blue: dark blue for the major edge,
+and light blue for the minor edge.
 
 Output files
 ------------

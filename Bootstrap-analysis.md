@@ -39,13 +39,17 @@ the bootstrap trees.
 BStable, tree1 = treeEdgesBootstrap(bootnet,net1)
 ```
 where `tree1` is the major tree in `net1` (the best network estimated with the original data), and `BStable` is a data frame with the bootstrap support for each edge.
-We can plot this information in the tree (or network) with
+
+We can plot this information in the tree (or network) with the
+following commands. The plot shows the tree edges with its 100&
+bootstrap support. The last command will only label the edges with
+bootstrap support less than 100% (none for this example).
 ```julia
 plot(tree1, edgeLabel=BStable)
 plot(net1,  edgeLabel=BStable)
 plot(net1, edgeLabel=BStable[BStable[:proportion] .< 1.0, :])
 ```
-The last command will only label the edges with bootstrap support less than 100%.
+<br><img src="screenshots/treeBS.png" width="403">
 
 Hybrid edges
 ------------
@@ -92,8 +96,17 @@ plot(net1, nodeLabel=BSn[[:hybridnode,:BS_hybrid_samesisters]])
 ```
 <br><img src="screenshots/hybridBS.png" width="403">
 
+This means that in 93% of the bootstrap networks, we have the same
+reticulation relationship with clade "3" as hybrid clade, clade "5" as
+minor sister clade and clade "4" as major sister clade.
+
 Bootstrap support for hybrid clades, shown on the parent edge of each node with positive hybrid support
 ```julia
 plot(net1, edgeLabel=BSn[BSn[:BS_hybrid].>0, [:edge,:BS_hybrid]])
 ```
 <br><img src="screenshots/hybridClade.png" width="403">
+
+This means that in 93% of bootstrap networks, the clade "3" is the
+hybrid clade; in 2%, the clade "5" is the hybrid clade; in 3%, the
+clade "5,6" is the hybrid clade, and in 2%, the clade "3,4" is the
+hybrid clade.
