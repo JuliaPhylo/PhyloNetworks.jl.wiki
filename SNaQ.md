@@ -31,7 +31,7 @@ or
 raxmlCF = readTrees2CF("raxml/besttrees.tre", writeTab=false, writeSummary=false)
 ```
 For the starting topology, the Quartet MaxCut tree is saved in one
-file, whereas the ASTRAL tree es saved at the end of a list of
+file, whereas the ASTRAL tree is saved at the end of a list of
 bootstrap trees:
 ```julia
 tre = readTopology("bucky-output/1_seqgen.QMC.tre")
