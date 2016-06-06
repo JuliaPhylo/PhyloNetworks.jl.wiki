@@ -96,14 +96,11 @@ p=plot(net)
 using Gadfly
 draw(PDF("myplot.pdf",4inch,4inch),p)
 ```
+Plot has many options like showing node/edge numbers, edge length, inheritance probabilities.
 
-We can also change the root placement to a different edge or node. For
-this, we need to know the edge/node number, but we get this
-information if we plot it:
-
+We can also change the root placement to a different edge or node, or to an outgroup.
 ```julia
-plot(net, showEdgeNumber=true)
-rootonedge!(net,1)
+rootatnode!(net,"A")
 plot(net)
 ```
 
