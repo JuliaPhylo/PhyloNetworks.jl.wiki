@@ -1,12 +1,14 @@
-Explicit phylogenetic networks
+Phylogenetic networks
 ------------------------------
 
 Explicit networks have a biological interpretation: main evolutionary
 history is depicted by the "major tree"; internal nodes represent
 ancestral species; account for ILS and gene tree estimation error.
+**Explicit:**
 <br><img src="screenshots/explicit.png" width="403">
 
 Unlike implicit networks that do not account for ILS or gene tree estimation error, and cannot be interpreted biologically.
+**Implicit:**
 <br><img src="screenshots/implicit.png" width="403">
 
 Julia and PhyloNetworks
@@ -96,6 +98,9 @@ p=plot(net)
 using Gadfly
 draw(PDF("myplot.pdf",4inch,4inch),p)
 ```
+
+The hybrid edges are displayed in blue: dark blue for the major edge,
+and light blue for the minor edge.
 Plot has many options like showing node/edge numbers, edge length, inheritance probabilities.
 
 We can also change the root placement to a different edge or node, or to an outgroup.

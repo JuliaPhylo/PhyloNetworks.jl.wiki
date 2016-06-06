@@ -2,12 +2,12 @@ Types of input
 --------------
 
 To run SNaQ, you need
-- - a list of estimated gene trees (e.g. from RAxML), or
+- - a list of estimated **unrooted** gene trees (e.g. from RAxML), or
   - a table of concordance factors (CF) (e.g. from BUCKy)
 
 - starting topology (e.g. from Quartet MaxCut)
 
-List of estimated gene trees: plain text file with one tree per line
+List of estimated unrooted gene trees: plain text file with one tree per line
 in parenthetical format.
 <br><img src="screenshots/treefile.png" width="403">
 
@@ -20,7 +20,7 @@ Starting topology: tree or network in parenthetical format
 Network estimation
 ------------------
 
-SNaQ estimates unrooted explicit networks with a maximum pseudolikelihood approach.
+SNaQ estimates **unrooted** explicit networks with a maximum pseudolikelihood approach.
 
 Read the data into Julia:
 ```julia
@@ -56,9 +56,6 @@ plot(net2)
 plot(net1, showGamma=true)
 ```
 <br><img src="screenshots/net1.png" width="403">
-
-The hybrid edges are displayed in blue: dark blue for the major edge,
-and light blue for the minor edge.
 
 Output files
 ------------
