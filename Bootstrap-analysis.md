@@ -25,7 +25,6 @@ bootTrees = readBootstrapTrees("astral/BSlistfiles")
 bootnet = bootsnaq(net0, bootTrees, hmax=1, nrep=100, filename="/snaq/bootsnaq1_raxmlboot")
 ```
 
-
 Bootstrap summary
 ----------------
 
