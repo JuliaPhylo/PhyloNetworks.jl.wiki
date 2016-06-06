@@ -51,6 +51,11 @@ plot(net1, edgeLabel=BStable[BStable[:proportion] .< 1.0, :])
 ```
 <br><img src="screenshots/treeBS.png" width="403">
 
+NOTE: `BStable` depends on edge numbers in `net1`, and the edge
+numbers change from session to session. So, if you close Julia, reopen
+and reread `net1`, the edge numbers will likely change. So, you must
+run `treeEdgesBootstrap` and plot in the same session.
+
 Hybrid edges
 ------------
 
