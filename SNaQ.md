@@ -2,10 +2,11 @@ Types of input
 --------------
 
 To run SNaQ, you need
-- - a list of estimated **unrooted** gene trees (e.g. from RAxML), or
+- data extracted from sequence alignments:
+  - a list of estimated **unrooted** gene trees (e.g. from RAxML), or
   - a table of concordance factors (CF) (e.g. from BUCKy)
 
-- starting topology (e.g. from Quartet MaxCut)
+- a starting topology (e.g. from Quartet MaxCut or ASTRAL, or RAxML tree from a single gene...)
 
 List of estimated unrooted gene trees: plain text file with one tree per line
 in parenthetical format.
@@ -41,7 +42,7 @@ or
 astraltree = readMultiTopology("astral/astral.tre")[102] # main tree with BS as node labels
 ```
 
-Estimate best network for `hmax` number of hybridizations, and `run=10` by default.
+Estimate best network for `hmax` number of hybridizations, and `runs=10` by default.
 ```julia
 net0 = snaq!(tre,buckyCF,hmax=0, filename="snaq/net0")
 net1 = snaq!(net0,buckyCF,hmax=1, filename="snaq/net1")
@@ -60,26 +61,26 @@ plot(net1, showGamma=true)
 Output files
 ------------
 
-- .out file: contains the best network among all runs, and the best
+- `.out` file: contains the best network among all runs, and the best
   network per run, includes also the pseudolikelihood score and the
   computation time.
-<br><img src="screenshots/out.png" width="403">
+  <br><img src="screenshots/out.png" width="403">
 
-- .networks file: contains the networks obtained by switching the
-  hybrid node inside each cycle (because of identifiabiliy issues).
-<br><img src="screenshots/networks.png" width="403">
+- `.networks` file: contains the networks obtained by switching the
+  hybrid node inside each cycle (because of potential identifiabiliy issues).
+  <br><img src="screenshots/networks.png" width="403">
 
-<br><img src="screenshots/directionID.png" width="403">
+  <br><img src="screenshots/directionID.png" width="403">
 
-- .log file: description of each run, convergence criterion, seed information
-<br><img src="screenshots/log.png" width="403">
+- `.log` file: description of each run, convergence criterion, seed information
+  <br><img src="screenshots/log.png" width="403">
 
-- .err file: seed information on runs that failed.
-<br><img src="screenshots/err.png" width="403">
+- `.err` file: seed information on runs that failed.
+  <br><img src="screenshots/err.png" width="403">
 
-Example: `Total errors: 1 in seeds [4545]`, you will need to run the
-following function on the same settings that caused the error:
-`snaqDebug(tree,data,seed=4545)`.
+  Example: `Total errors: 1 in seeds [4545]`, you will need to run the
+  following function on the same settings that caused the error:
+  `snaqDebug(tree,data,seed=4545)`.
 
 Suggestions
 -------------------------------
@@ -122,3 +123,7 @@ Help/bugs/errors
 - PhyloNetworks [google group](https://groups.google.com/forum/#!forum/phylonetworks-users)
 - [Issues in Github](https://github.com/crsl4/PhyloNetworks.jl/issues)
 - Email claudia@stat.wisc.edu
+
+
+Next: how to [choose](https://github.com/crsl4/PhyloNetworks.jl/wiki/Choice-of-number-of-hybridizations)
+the number of reticulations.

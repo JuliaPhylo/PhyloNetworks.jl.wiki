@@ -3,11 +3,13 @@ Phylogenetic networks
 
 Explicit networks have a biological interpretation: main evolutionary
 history is depicted by the "major tree"; internal nodes represent
-ancestral species; account for ILS and gene tree estimation error.
+ancestral species; models can account for ILS and gene tree estimation error.
 **Explicit:**
 <br><img src="screenshots/explicit.png" width="403">
 
-Unlike implicit networks that do not account for ILS or gene tree estimation error, and cannot be interpreted biologically.
+Implicit networks are typically descriptive,
+do not discriminate between ILS, gene flow/hybridization or gene tree estimation error,
+and can be hard to interpret biologically.
 **Implicit:**
 <br><img src="screenshots/implicit.png" width="403">
 
@@ -22,7 +24,7 @@ functions like
 - change the root,
 - estimate the maximum pseudolikelihood network,
 - do bootstrap analysis, and
-- summary of bootstrap results on networks.
+- summarize a sample of (bootstrap) networks.
 
 Why Julia? Julia is a high-level and interactive programming language
 (like R or Matlab), but it is also high-performance (like C). Also,
@@ -67,7 +69,7 @@ Recall that in parenthetical format, internal nodes can have a name:
 <br><img src="screenshots/intNode.png" width="403">
 
 To represent networks in parenthetical format, we simply need to split
-the hybrid node into two nodes with the same name:
+each hybrid node into two nodes with the same name:
 <br><img src="screenshots/netNewick.png" width="403">
 
 By convention, the hybrid tag is `# + H,LGT,R + number`, and the minor
@@ -89,7 +91,7 @@ it is slow. Subsequent runs of the function are faster.
 Plot/root networks
 ----------------------
 
-`net` is a Julia object that can be manipulated inside Julia. For
+`net`, as obtained above, is a Julia object that can be manipulated inside Julia. For
 example, you can plot it with:
 
 ```julia
@@ -101,7 +103,9 @@ draw(PDF("myplot.pdf",4inch,4inch),p)
 
 The hybrid edges are displayed in blue: dark blue for the major edge,
 and light blue for the minor edge.
-Plot has many options like showing node/edge numbers, edge length, inheritance probabilities.
+There are options to show node/edge numbers, edge length, inheritance probabilities,
+change colors, etc. Type `?` within Julia to turn on the help mode, and then `plot`
+to get help and options on the plot function.
 
 We can also change the root placement to a different edge or node, or to an outgroup.
 ```julia
@@ -111,3 +115,6 @@ plot(net)
 
 WARNING: we need to be careful with the placement of the root, because
 it should agree with the direction of the hybrid edges.
+
+Next: estimate a network from data with
+[SNaQ](https://github.com/crsl4/PhyloNetworks.jl/wiki/SNaQ)
