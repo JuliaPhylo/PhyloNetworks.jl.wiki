@@ -56,7 +56,7 @@ plot(net1)
 plot(net2)
 plot(net1, showGamma=true)
 ```
-<br><img src="screenshots/net1.png" width="403">
+<br><img src="screenshots/net1_gamma.png" width="403">
 
 Output files
 ------------

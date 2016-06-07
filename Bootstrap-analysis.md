@@ -27,6 +27,17 @@ bootTrees = readBootstrapTrees("astral/BSlistfiles")
 bootnet = bootsnaq(net0, bootTrees, hmax=1, nrep=100, filename="/snaq/bootsnaq1_raxmlboot")
 ```
 
+If you close your session after having generated these bootstrap networks, you can
+read them from the output file later, in a new session.
+This output file ends in `.out`, so you would do this:
+```
+bootnet = readMultiTopology("snaq/bootsnaq1_buckyCI.out");
+```
+or
+```
+bootnet = readMultiTopology("snaq/bootsnaq1_raxmlboot.out");
+```
+
 Bootstrap summary
 ----------------
 
