@@ -10,13 +10,13 @@ To run SNaQ, you need
 
 List of estimated unrooted gene trees: plain text file with one tree per line
 in parenthetical format.
-<br><img src="screenshots/treefile.png" width="403">
+<br><img src="screenshots/treefile.png" width="800">
 
 Table of CF: plain text file or comma-separated file, obtained from TICR pipeline.
 <br><img src="screenshots/CFtable.png" width="800">
 
 Starting topology: tree or network in parenthetical format
-<br><img src="screenshots/startTree.png" width="800">
+<br><img src="screenshots/startTree.png" width="400">
 
 Network estimation
 ------------------

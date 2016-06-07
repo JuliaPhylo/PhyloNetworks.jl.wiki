@@ -117,4 +117,4 @@ WARNING: we need to be careful with the placement of the root, because
 it should agree with the direction of the hybrid edges.
 
 Next: estimate a network from data with
-[SNaQ](https://github.com/crsl4/PhyloNetworks.jl/wiki/SNaQ)
+[SNaQ](https://github.com/crsl4/PhyloNetworks.jl/wiki/SNaQ).
