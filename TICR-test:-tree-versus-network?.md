@@ -24,10 +24,134 @@ Next, load phylolm (repeat at each new session):
 library(phylolm)
 ```
 
+The gist of the test
+--------------------
+
+The goal is to measure the goodness-of-fit of the coalescent model along a tree: does a tree
+model with ILS explains the gene tree discordance adequately? We will use gene tree discordance
+summarized on sets of 4 taxa: by the frequency (concordance factors) of the 3 quartets in
+gene trees, which must sum up to 1.
+
+In the previous sections we fitted a tree or a network to these quartet CFs. We can extract and
+visualize the fit of the best tree (`net0`), or the fit of the best network with 1 reticulation
+(`net1`) like this.
+
+```julia
+buckyCF = readTableCF("bucky-output/1_seqgen.CFs.csv") # read observed quartet CF
+net0b = readTopology("snaq/net0_bucky.out") # tree estimated earlier with snaq!
+net1b = readTopology("snaq/net1_bucky.out") # network estimated earlier
+topologyQPseudolik!(net0b, buckyCF)         # update the fitted CFs under net0
+fitCF0 = fittedQuartetCF(buckyCF, :long)    # extract them to a data frame
+topologyQPseudolik!(net1b, buckyCF)         # update the fitted CFs under net1
+fitCF1 = fittedQuartetCF(buckyCF, :long)    # extract them to a data frame
+```
+The quartet CFs expected under a tree with ILS look like this:
+```julia
+julia> fitCF0
+4095×7 DataFrames.DataFrame
+│ Row  │ tx1  │ tx2  │ tx3  │ tx4  │ quartet │ obsCF      │ expCF      │
+├──────┼──────┼──────┼──────┼──────┼─────────┼────────────┼────────────┤
+│ 1    │ "10" │ "12" │ "7"  │ "9"  │ "12_34" │ 0.360093   │ 0.242426   │
+│ 2    │ "10" │ "12" │ "7"  │ "9"  │ "13_24" │ 0.0648067  │ 0.242426   │
+│ 3    │ "10" │ "12" │ "7"  │ "9"  │ "14_23" │ 0.5751     │ 0.515149   │
+│ 4    │ "10" │ "12" │ "9"  │ "15" │ "12_34" │ 0.236717   │ 0.127224   │
+│ 5    │ "10" │ "12" │ "9"  │ "15" │ "13_24" │ 0.70954    │ 0.745553   │
+⋮
+│ 4091 │ "13" │ "9"  │ "1"  │ "6"  │ "13_24" │ 3.66667e-5 │ 0.00150511 │
+│ 4092 │ "13" │ "9"  │ "1"  │ "6"  │ "14_23" │ 2.0e-5     │ 0.00150511 │
+│ 4093 │ "13" │ "1"  │ "15" │ "14" │ "12_34" │ 0.0176667  │ 0.0387301  │
+│ 4094 │ "13" │ "1"  │ "15" │ "14" │ "13_24" │ 0.01171    │ 0.0387301  │
+│ 4095 │ "13" │ "1"  │ "15" │ "14" │ "14_23" │ 0.970627   │ 0.92254    │
+
+```
+We can combine `fitCF0` and `fitCF1` into a single table, to contain the CFs observed in gene trees,
+the CFs expected under a species tree, and the CFs expected under a network with 1 reticulation:
+```julia
+using DataFrames
+fitCF = rename(fitCF0, :expCF, :expCF_net0); # rename column "expCF" to "expCF_net0"
+fitCF[:expCF_net1] = fitCF1[:expCF];         # add new column "expCF_net1"
+writetable("snaq/fittedCF.csv", fitCF)       # export to .csv file
+```
+it looks like this:
+
+```julia
+julia> fitCF
+4095×8 DataFrames.DataFrame
+│ Row  │ tx1  │ tx2  │ tx3  │ tx4  │ quartet │ obsCF      │ expCF_net0 │ expCF_net1 │
+├──────┼──────┼──────┼──────┼──────┼─────────┼────────────┼────────────┼────────────┤
+│ 1    │ "10" │ "12" │ "7"  │ "9"  │ "12_34" │ 0.360093   │ 0.242426   │ 0.331138   │
+│ 2    │ "10" │ "12" │ "7"  │ "9"  │ "13_24" │ 0.0648067  │ 0.242426   │ 0.0722191  │
+│ 3    │ "10" │ "12" │ "7"  │ "9"  │ "14_23" │ 0.5751     │ 0.515149   │ 0.596643   │
+│ 4    │ "10" │ "12" │ "9"  │ "15" │ "12_34" │ 0.236717   │ 0.127224   │ 0.24523    │
+│ 5    │ "10" │ "12" │ "9"  │ "15" │ "13_24" │ 0.70954    │ 0.745553   │ 0.694199   │
+│ 6    │ "10" │ "12" │ "9"  │ "15" │ "14_23" │ 0.0537467  │ 0.127224   │ 0.0605708  │
+⋮
+│ 4089 │ "2"  │ "1"  │ "6"  │ "14" │ "14_23" │ 0.02261    │ 0.04359    │ 0.0435896  │
+│ 4090 │ "13" │ "9"  │ "1"  │ "6"  │ "12_34" │ 0.999943   │ 0.99699    │ 0.996734   │
+│ 4091 │ "13" │ "9"  │ "1"  │ "6"  │ "13_24" │ 3.66667e-5 │ 0.00150511 │ 0.001633   │
+│ 4092 │ "13" │ "9"  │ "1"  │ "6"  │ "14_23" │ 2.0e-5     │ 0.00150511 │ 0.001633   │
+│ 4093 │ "13" │ "1"  │ "15" │ "14" │ "12_34" │ 0.0176667  │ 0.0387301  │ 0.0387295  │
+│ 4094 │ "13" │ "1"  │ "15" │ "14" │ "13_24" │ 0.01171    │ 0.0387301  │ 0.0387295  │
+│ 4095 │ "13" │ "1"  │ "15" │ "14" │ "14_23" │ 0.970627   │ 0.92254    │ 0.922541   │
+```
+We can read the table created in julia, `"snaq/fittedCF.csv"`, and plot
+it in different ways in R.
+```r
+> dat = read.csv("snaq/fittedCF.csv")
+> head(dat)
+  tx1 tx2 tx3 tx4 quartet      obsCF expCF_net0 expCF_net1
+1  10  12   7   9 "12_34" 0.36009333  0.2424256 0.33113774
+2  10  12   7   9 "13_24" 0.06480667  0.2424256 0.07221910
+3  10  12   7   9 "14_23" 0.57510000  0.5151489 0.59664316
+4  10  12   9  15 "12_34" 0.23671667  0.1272236 0.24523029
+5  10  12   9  15 "13_24" 0.70954000  0.7455528 0.69419886
+6  10  12   9  15 "14_23" 0.05374667  0.1272236 0.06057085
+> layout(matrix(1:2,1,2))
+> plot(expCF_net0~obsCF, data=dat, xlab="CF observed in gene trees",
+       ylab="CF fitted to a tree",         cex=0.5)
+> plot(expCF_net1~obsCF, data=dat, xlab="CF observed in gene trees",
+       ylab="CF fitted to a network, h=1", cex=0.5)
+```
+<br><img src="screenshots/fittedCFs.png" width="800">
+
+We see an improvement when a network is used, instead of a tree. The observed gene tree
+discordance (quartet CFs) is better explained using a network: points closer to the diagonal.
+**Is this improvement significant?**
+The main statistical issue is the dependence between all these points.
+
+1. the 3 quartets from the same set of 4 taxa must have CFs that sum up to 1.
+2. different sets of 4 taxa do not provide independent quartet CFs.
+
+The second point is not a problem for estimation. Only for significance testing.
+We solve the first issue by considering all 3 quartets from a given same 4-taxon set
+simultaneously, and we assume a Dirichlet distribution for them, centered
+at the values expected from the species tree and its coalescent units:
+<br><img src="screenshots/dirichlet1.png" width="400">
+<img src="screenshots/dirichlet0.png" width="250">
+
+The "width" of the distribution is controlled by an unknown parameter α, to be estimated from
+the data. Large α: concentrated distribution. Discrepancy between observed CFs and values
+expected from the tree could be caused by
+
+- gene tree estimation error (some due to incorrect molecular evolution model,
+  long branch attraction for some 4-taxon sets, etc.)
+- paralogy for some genes
+- recombination within genes, etc.
+
+Any of these would cause α to be lower: observed CFs further away from the expected CFs.
+We estimate α using pseudo-maximum likelihood, combining all 4-taxon sets.
+1 point = 1 four-taxon set = 3 quartet CFs below.
+<br><img src="screenshots/dirichlet2.png" width="400">
+
+Then we calculate a p-value for each 4-taxon set, to measure how much of an outlier
+it might. With 15 taxa, we have 1365 4-taxon sets. So we expect 13 or 14 (1%)
+to look like outliers with an outlier p-values below 0.01. Just by chance.
+If we see many more than 13 or 14, it would mean that the tree does not fit the data.
+
 Reading the data
 ----------------
 
-Let's now read the data: the quartet concordance factors estimated from the sequences.
+Let's read the data in R: the quartet concordance factors estimated from the sequences.
 ```r
 > quartetCF = read.csv("bucky-output/1_seqgen.CFs.csv")
 > dim(quartetCF)
