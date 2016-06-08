@@ -121,7 +121,7 @@ one sister clade (either minor or major) and taxon "4" the other sister clade.
 In this example, each of these clades is made up of a single taxon, but that need not
 be the case in general.
 
-We can also plot the bootstrap support for hybrid clades. Here, tt is shown on the parent edge
+We can also plot the bootstrap support for hybrid clades. Here, it is shown on the parent edge
 of each node with positive hybrid support
 ```julia
 plot(net1, edgeLabel=BSn[BSn[:BS_hybrid].>0, [:edge,:BS_hybrid]])
