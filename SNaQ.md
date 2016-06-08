@@ -42,11 +42,18 @@ or
 astraltree = readMultiTopology("astral/astral.tre")[102] # main tree with BS as node labels
 ```
 
-Estimate best network for `hmax` number of hybridizations, and `runs=10` by default.
+Estimate the best network from bucky's quartet CF and `hmax` number of hybridizations:
 ```julia
-net0 = snaq!(tre,buckyCF,hmax=0, filename="snaq/net0")
-net1 = snaq!(net0,buckyCF,hmax=1, filename="snaq/net1")
-net2 = snaq!(net1,buckyCF,hmax=2, filename="snaq/net2")
+net0 = snaq!(tre,buckyCF,hmax=0, filename="snaq/net0_bucky")
+net1 = snaq!(net0,buckyCF,hmax=1, filename="snaq/net1_bucky")
+net2 = snaq!(net1,buckyCF,hmax=2, filename="snaq/net2_bucky")
+```
+
+By default, each optimization will do 10 runs (`runs=10`).
+To estimate the best network from raxml's gene trees, the command is the same, except
+for the input data:
+```julia
+net1r = snaq!(net0,raxmlCF, hmax=1, filename="snaq/net1_raxml")
 ```
 
 We can see the estimated networks with plot:
@@ -86,7 +93,7 @@ Suggestions
 -------------------------------
 - For big datasets, do only one run first to get an idea of computing time:
 ```julia
-net1 = snaq!(net0,buckyCF,hmax=1, filename="snaq/net1", runs=1)
+net1 = snaq!(net0,buckyCF,hmax=1, filename="snaq/net1_bucky", runs=1)
 ```
 - Increase the number of hybridizations sequentially:
   `hmax=0,1,2,...`, and use the best network at `h-1` as starting
@@ -102,7 +109,7 @@ Recall:
 - The root is meaningless, use the rooting functions
 - Identifiability issues: check out the `.networks` file, and its pseudolikelihood scores.
 ```julia
-vnet = readMultiTopology("snaq/net1.networks")
+vnet = readMultiTopology("snaq/net1_bucky.networks")
 ```
 - Level-1 assumption: no intersecting cycles, so maybe no more hybridizations can be added if
   number of taxa is small

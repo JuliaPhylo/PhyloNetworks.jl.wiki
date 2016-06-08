@@ -92,23 +92,60 @@ and we can plot both options.
 
 ```julia
 BSn, BSe, BSc, BSgam, BSedgenum = hybridBootstrapSupport(bootnet, net1);
-BSn # bootstrap frequencies associated to nodes
-BSe # bootstrap frequencies associated to edges
-BSc # makeup of all clades
-BSc[:taxa][BSc[:H7]] # list of taxa in the clade named "H7"
-BSgam # array of gamma values
-minimum(BSgam[:,2])
-maximum(BSgam[:,2])
-mean(BSgam[:,2])
-std(BSgam[:,2])
 ```
+- `BSn` is a table of bootstrap frequencies associated to nodes
+- `BSe` is a table of bootstrap frequencies associated to edges, and
+- `BSc` describes the makeup of all clades.
 
+Let's go through the results step by step.
 We can now plot the percentage of bootstrap trees that have the same sister-hybrid
 relationship as in the reference network:
 with an edge from the same sister clade to the same hybrid clade.
 ```julia
 plot(net1, edgeLabel=BSe[[:edge,:BS_hybrid_edge]])
 ```
+<br><img src="screenshots/hybridBSe.png" width="403">
+It means that the 2 hybrid edges in our best network are seen in 93% of the bootstrap networks.
+What do the remaining 7% bootstrap networks have?
+```julia
+julia> BSe
+8×8 DataFrames.DataFrame
+│ Row │ edge │ hybrid_clade │ hybrid │ sister_clade │ sister │ BS_hybrid_edge │ BS_major │ BS_minor │
+├─────┼──────┼──────────────┼────────┼──────────────┼────────┼────────────────┼──────────┼──────────┤
+│ 1   │ 5    │ "H7"         │ 5      │ "4"          │ 3      │ 93.0           │ 93.0     │ 0.0      │
+│ 2   │ 9    │ "H7"         │ 5      │ "5"          │ 7      │ 93.0           │ 0.0      │ 93.0     │
+│ 3   │ NA   │ "c_minus6"   │ -6     │ "c_minus3"   │ -3     │ 3.0            │ 3.0      │ 0.0      │
+│ 4   │ NA   │ "c_minus6"   │ -6     │ "H7"         │ 4      │ 3.0            │ 0.0      │ 3.0      │
+│ 5   │ NA   │ "c_minus4"   │ -4     │ "c_minus3"   │ -3     │ 2.0            │ 2.0      │ 0.0      │
+│ 6   │ NA   │ "c_minus4"   │ -4     │ "5"          │ 7      │ 2.0            │ 0.0      │ 2.0      │
+│ 7   │ NA   │ "5"          │ 7      │ "6"          │ 6      │ 2.0            │ 2.0      │ 0.0      │
+│ 8   │ NA   │ "5"          │ 7      │ "H7"         │ 4      │ 2.0            │ 0.0      │ 2.0      │
+```
+Looking at the last 2 rows, we see that 2% of the bootstrap networks have clade named "5"
+(node numbered 7 in our best network) as a hybrid clade, with hybrid edges coming
+from clade "6" (major sister) and from clade "H7" (minor sister).
+Looking at the previous plot, this hybrid configuration is obtained by reversing the direction
+of "gene flow", to occur from "3" to "5" instead "5" to "3".
+Looking at rows 3 and 4, clade named "c_minus6" was inferred to be a hybrid in 3% of bootstrap
+replicates. What is this clade? We can see the clade membership from the table `BSc`:
+```julia
+julia> BSc
+6×8 DataFrames.DataFrame
+│ Row │ taxa │ 4     │ H7    │ c_minus4 │ 6     │ 5     │ c_minus6 │ c_minus3 │
+├─────┼──────┼───────┼───────┼──────────┼───────┼───────┼──────────┼──────────┤
+│ 1   │ "1"  │ false │ false │ false    │ false │ false │ false    │ false    │
+│ 2   │ "2"  │ false │ false │ false    │ false │ false │ false    │ false    │
+│ 3   │ "4"  │ true  │ false │ true     │ false │ false │ false    │ true     │
+│ 4   │ "3"  │ false │ true  │ true     │ false │ false │ false    │ true     │
+│ 5   │ "6"  │ false │ false │ false    │ true  │ false │ true     │ true     │
+│ 6   │ "5"  │ false │ false │ false    │ false │ true  │ true     │ true     │
+
+julia> BSc[:taxa][BSc[:c_minus6]]
+2-element DataArrays.DataArray{ASCIIString,1}:
+ "6"
+ "5"
+```
+
 Bootstrap support for the full reticulation relationships in the network, one at each hybrid node (support for same hybrid with same sister clades)
 ```julia
 plot(net1, nodeLabel=BSn[[:hybridnode,:BS_hybrid_samesisters]])
@@ -121,17 +158,44 @@ one sister clade (either minor or major) and taxon "4" the other sister clade.
 In this example, each of these clades is made up of a single taxon, but that need not
 be the case in general.
 
-We can also plot the bootstrap support for hybrid clades. Here, it is shown on the parent edge
+We can also plot the bootstrap support for hybrid clades, regardless of their sisters.
+Here, it is shown on the parent edge
 of each node with positive hybrid support
 ```julia
 plot(net1, edgeLabel=BSn[BSn[:BS_hybrid].>0, [:edge,:BS_hybrid]])
 ```
 <br><img src="screenshots/hybridClade.png" width="403">
 
-This means that the taxon "3" is a hybrid clade in 93% of bootstrap networks;
+This means that taxon "3" is a hybrid clade in 93% of bootstrap networks;
 clade "3,4" is a hybrid clade in 2% of bootstrap networks,
 clade "5,6" is a hybrid clade in 3% of bootstrap networks
 and taxon "5" in 2% of bootstrap networks.
+To get full information on other potential hybrid clades that do not appear
+as clades in the network, or on clades that appear as minor or major sisters:
+
+```julia
+julia> BSn
+7×9 DataFrames.DataFrame
+│ Row │ clade      │ node │ hybridnode │ edge │ BS_hybrid │ BS_sister │ BS_major_sister │ BS_minor_sister │ BS_hybrid_samesisters │
+├─────┼────────────┼──────┼────────────┼──────┼───────────┼───────────┼─────────────────┼─────────────────┼───────────────────────┤
+│ 1   │ "H7"       │ 4    │ 5          │ 4    │ 93.0      │ 5.0       │ 0.0             │ 5.0             │ 93.0                  │
+│ 2   │ "5"        │ 7    │ 7          │ 8    │ 2.0       │ 95.0      │ 0.0             │ 95.0            │ NA                    │
+│ 3   │ "4"        │ 3    │ 3          │ 3    │ 0.0       │ 93.0      │ 93.0            │ 0.0             │ NA                    │
+│ 4   │ "c_minus3" │ -3   │ -3         │ 12   │ 0.0       │ 5.0       │ 5.0             │ 0.0             │ NA                    │
+│ 5   │ "c_minus6" │ -6   │ -6         │ 11   │ 3.0       │ 0.0       │ 0.0             │ 0.0             │ NA                    │
+│ 6   │ "c_minus4" │ -4   │ -4         │ 6    │ 2.0       │ 0.0       │ 0.0             │ 0.0             │ NA                    │
+│ 7   │ "6"        │ 6    │ 6          │ 7    │ 0.0       │ 2.0       │ 2.0             │ 0.0             │ NA                    │
+```
+Finally, we can get information on the estimated heritabilities γ in the bootstrap network,
+for the replicates in which the same hybrid edges are found as in the best network:
+```julia
+BSgam # array of gamma values
+minimum(BSgam[:,2])
+maximum(BSgam[:,2])
+mean(BSgam[:,2])
+std(BSgam[:,2])
+```
+
 
 Next: formal
 [TICR test](https://github.com/crsl4/PhyloNetworks.jl/wiki/TICR-test:-tree-versus-network%3F)

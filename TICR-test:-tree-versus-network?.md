@@ -1,8 +1,22 @@
-This test is illustrated on data set with 15 taxa: it needs more taxa to gain power.
-5 taxa is definitely too low for instance, with only 5 4-taxon sets.
-That is too few to learn the distribution of quartet CFs *and* to detect outliers quartets.
-With 6 taxa, 15 4-taxon sets is also quite low.
+Installation and data
+---------------------
 
+Install [R](https://cran.r-project.org) and the R package
+[phylolm](https://github.com/lamho86/phylolm) if you don't already have it.
+We need version 2.4 or higher.
+See its [manual](https://cran.r-project.org/web/packages/phylolm/phylolm.pdf).
+Do this within R:
+```
+install.packages("phylolm")
+```
+or (preferred: to get the latest version on CRAN)
+```
+devtools::install_github("lamho86/phylolm") # if you already have devtools installed
+```
+Next, load phylolm (repeat at each new session):
+```
+library(phylolm)
+```
 The commands below assume that we are in the directory for the
 data set on 15 taxa: `n15.gamma0.30.20.2_n300`. So first, navigate to get there.
 After the PhyloNetwork analyses on the other data set, we would need to do this:
@@ -12,25 +26,13 @@ cd ../n15.gamma0.30.20.2_n300/
 then start R from that directory. Alternatively, start R from anywhere
 and navigate to that directory within R.
 
-Install the package `phylolm` if you don't already have it.
-We need version 2.4 or higher.
-See its [manual](https://cran.r-project.org/web/packages/phylolm/phylolm.pdf).
-Do this within R:
-```
-install.packages("phylolm")
-```
-Next, load phylolm (repeat at each new session):
-```
-library(phylolm)
-```
-
 The gist of the test
 --------------------
 
 The goal is to measure the goodness-of-fit of the coalescent model along a tree: does a tree
 model with ILS explains the gene tree discordance adequately? We will use gene tree discordance
 summarized on sets of 4 taxa: by the frequency (concordance factors) of the 3 quartets in
-gene trees, which must sum up to 1.
+gene trees.
 
 In the previous sections we fitted a tree or a network to these quartet CFs. We can extract and
 visualize the fit of the best tree (`net0`), or the fit of the best network with 1 reticulation
@@ -147,6 +149,12 @@ Then we calculate a p-value for each 4-taxon set, to measure how much of an outl
 it might. With 15 taxa, we have 1365 4-taxon sets. So we expect 13 or 14 (1%)
 to look like outliers with an outlier p-values below 0.01. Just by chance.
 If we see many more than 13 or 14, it would mean that the tree does not fit the data.
+
+The test needs more taxa to gain power.
+5 taxa is definitely too low for instance, with only 5 four-taxon sets.
+That is too few to learn the distribution of quartet CFs *and* to detect outliers quartets.
+With 6 taxa, 15 4-taxon sets is also quite low.
+
 
 Reading the data
 ----------------

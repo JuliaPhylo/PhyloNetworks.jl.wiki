@@ -1,16 +1,14 @@
 Phylogenetic networks
 ------------------------------
 
-Explicit networks have a biological interpretation: main evolutionary
+**Explicit** networks have a biological interpretation: main evolutionary
 history is depicted by the "major tree"; internal nodes represent
-ancestral species; models can account for ILS and gene tree estimation error.
-**Explicit:**
-<br><img src="screenshots/explicit.png" width="403">
+ancestral species; models can account for ILS and gene tree estimation error:
+<br><img src="screenshots/explicit.png" width="800">
 
-Implicit networks are typically descriptive,
+**Implicit** networks are typically descriptive,
 do not discriminate between ILS, gene flow/hybridization or gene tree estimation error,
-and can be hard to interpret biologically.
-**Implicit:**
+and can be hard to interpret biologically:
 <br><img src="screenshots/implicit.png" width="403">
 
 Julia and PhyloNetworks
@@ -66,7 +64,7 @@ Read/write networks: extended Newick format
 -------------------------------------------
 
 Recall that in parenthetical format, internal nodes can have a name:
-<br><img src="screenshots/intNode.png" width="403">
+<br><img src="screenshots/intNode.png" width="300">
 
 To represent networks in parenthetical format, we simply need to split
 each hybrid node into two nodes with the same name:
