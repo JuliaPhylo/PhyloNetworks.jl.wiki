@@ -119,7 +119,7 @@ vnet = readMultiTopology("snaq/net1_bucky.networks")
 Documentation
 -------------
 
-- General instructions [here](https://github.com/crsl4/PhyloNetworks.jl/blob/master/README.md)
+- General documentation [here](https://crsl4.github.io/PhyloNetworks.jl/latest)
 - Inside Julia: `?plot`
 
 
