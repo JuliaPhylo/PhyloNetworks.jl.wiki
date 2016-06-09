@@ -71,19 +71,19 @@ Output files
 - `.out` file: contains the best network among all runs, and the best
   network per run, includes also the pseudolikelihood score and the
   computation time.
-  <br><img src="screenshots/out.png" width="403">
+  <br><img src="screenshots/out.png" width="800">
 
 - `.networks` file: contains the networks obtained by switching the
   hybrid node inside each cycle (because of potential identifiabiliy issues).
-  <br><img src="screenshots/networks.png" width="403">
+  <br><img src="screenshots/networks.png" width="800">
 
-  <br><img src="screenshots/directionID.png" width="403">
+  <br><img src="screenshots/directionID.png" width="500">
 
 - `.log` file: description of each run, convergence criterion, seed information
-  <br><img src="screenshots/log.png" width="403">
+  <br><img src="screenshots/log.png" width="800">
 
 - `.err` file: seed information on runs that failed.
-  <br><img src="screenshots/err.png" width="403">
+  <br><img src="screenshots/err.png" width="503">
 
   Example: `Total errors: 1 in seeds [4545]`, you will need to run the
   following function on the same settings that caused the error:
@@ -113,7 +113,7 @@ vnet = readMultiTopology("snaq/net1_bucky.networks")
 ```
 - Level-1 assumption: no intersecting cycles, so maybe no more hybridizations can be added if
   number of taxa is small
-<br><img src="screenshots/level1.png" width="403">
+<br><img src="screenshots/level1.png" width="503">
 - The bigger the network to estimate, the more genes are needed (compare bootstrap results between 30 genes and 300 genes).
 
 Documentation
@@ -121,7 +121,6 @@ Documentation
 
 - General instructions [here](https://github.com/crsl4/PhyloNetworks.jl/blob/master/README.md)
 - Inside Julia: `?plot`
-- readthedocs.org (still need to add)
 
 
 Help/bugs/errors
