@@ -35,10 +35,10 @@ or with the app.
 
 We suggest to update the Julia packages regularly: `Pkg.update()`, but
 be careful of the "build status"
-[here](https://github.com/crsl4/PhyloNetworks.jl/blob/master/README.md).
+[here](https://github.com/crsl4/PhyloNetworks.jl/).
 `Pkg.update()` will update to the latest registered version, but you
 can also get unregistered changes. More details
-[here](https://github.com/crsl4/PhyloNetworks.jl/blob/master/README.md).
+[here](http://crsl4.github.io/PhyloNetworks.jl/latest/man/installation/#installation-of-the-package-phylonetworks).
 
 Inside Julia, you can use the PhyloNetworks package with
 ```julia

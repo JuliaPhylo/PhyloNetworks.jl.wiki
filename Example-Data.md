@@ -1,15 +1,18 @@
 To follow along, download the input files. Two ways for this:
-**(none of these work for now, the data will be added later,
-and the links to the tarball do not work yet. Check back later.)**
 
 - navigate to where you want the data, then clone the repository that
   contains both this tutorial and the files:
 
   `git clone https://github.com/crsl4/PhyloNetworks.jl.wiki.git`
 
+  The repository will appear as a directory named `PhyloNetworks.jl.wiki`.
+  You should find inside the directory `data_results`. If you don't,
+  update the repository by entering it and then typing:
+  `git pull` or `git pull origin master`.
+
 - or download and uncompress a tarball:
-  [.zip](https://github.com/crsl4/PhyloNetworks.jl/wiki/data_results.zip)
-  or [.tgz](https://github.com/crsl4/PhyloNetworks.jl/wiki/data_results.tgz)
+  [.zip](http://www.stat.wisc.edu/~ane/PhyloNetworks/data_results.zip)
+  or [.tgz](http://www.stat.wisc.edu/~ane/PhyloNetworks/data_results.tgz)
 
 These tutorial files are organized in a directory `data_results/` that has:
 - 6 example data sets, with a separate directory for each.
@@ -45,5 +48,5 @@ Within each dataset folder, you will find several directories:
 - `snaq/`: contains various files for the various estimated networks: best networks
   and bootstrap networks.
 
-The main results of each step are provided: participants can continue on the next
-step even if the previous step did not work on their laptop.
+For 4 of the 6 data sets, the main results of each step are provided. Participants can
+continue on the next step even if the previous step did not work on their laptop.
