@@ -59,7 +59,7 @@ bootstrap support less than 100% (if any, for other examples).
 ```julia
 plot(tree1, edgeLabel=BStable)
 plot(net1,  edgeLabel=BStable)
-plot(net1, edgeLabel=BStable[BStable[:proportion] .< 1.0, :])
+plot(net1, edgeLabel=BStable[BStable[:proportion] .< 100.0, :])
 ```
 <br><img src="screenshots/treeBS.png" width="403">
 
@@ -105,6 +105,7 @@ with an edge from the same sister clade to the same hybrid clade.
 plot(net1, edgeLabel=BSe[[:edge,:BS_hybrid_edge]])
 ```
 <br><img src="screenshots/hybridBSe.png" width="403">
+
 It means that the 2 hybrid edges in our best network are seen in 93% of the bootstrap networks.
 What do the remaining 7% bootstrap networks have?
 ```julia
