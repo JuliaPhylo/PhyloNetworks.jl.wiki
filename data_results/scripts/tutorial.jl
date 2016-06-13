@@ -40,7 +40,7 @@ plot(net2)
 plot(net1, showGamma=true)
 
  # troubleshooting:
-vnet = readMultiTopology("snaq/net1.networks")
+vnet = readMultiTopology("snaq/net1_bucky.networks")
 plot(vnet[1]) # best network
 rootatnode!(vnet[1],"6") ## outgroup=1
 plot(vnet[1])
@@ -68,7 +68,7 @@ showall(BStable)
 BStable[BStable[:proportion] .< 1.0, :]
 plot(tree1, edgeLabel=BStable)
 plot(net1,  edgeLabel=BStable)
-plot(net1, edgeLabel=BStable[BStable[:proportion] .< 1.0, :])
+plot(net1, edgeLabel=BStable[BStable[:proportion] .< 100.0, :])
 
 
 BSn, BSe, BSc, BSgam, BSedgenum = hybridBootstrapSupport(bootnet, net1);
