@@ -8,7 +8,7 @@ BEGIN: 10 runs on starting tree (2,3,(1,(4,(6,5):0.8439700702945291):1.519825753
 
 main seed 4551
 seed: 4551 for run 1
-Fri 10 Jun 2016 01:22:50 PM CDT
+Wed Jun 15 11:17:04 2016
 
  BEGIN SNaQ for run 1, seed 4551 and hmax 0 changed starting topology by NNI move
 
@@ -33,7 +33,7 @@ Proportion	 -- 		 1.0		 0.0	 |	 -- 		 0.0		 0.0
 (2,3,(((6,5):1.1120431942049889,4):2.397326589364317,1):0.5899977650525458);
 ---------------------
 seed: 11381 for run 2
-Fri 10 Jun 2016 01:22:53 PM CDT
+Wed Jun 15 11:17:07 2016
 
  BEGIN SNaQ for run 2, seed 11381 and hmax 0
 Begins heuristic optimization of network------
@@ -57,7 +57,7 @@ Proportion	 -- 		 1.0		 0.0	 |	 -- 		 0.0		 0.0
 (2,3,(1,(4,(6,5):1.1120430731188629):2.3973270021317026):0.5899982955636555);
 ---------------------
 seed: 79297 for run 3
-Fri 10 Jun 2016 01:22:55 PM CDT
+Wed Jun 15 11:17:08 2016
 
  BEGIN SNaQ for run 3, seed 79297 and hmax 0
 Begins heuristic optimization of network------
@@ -81,7 +81,7 @@ Proportion	 -- 		 1.0		 0.0	 |	 -- 		 0.0		 0.0
 (2,3,(1,(4,(6,5):1.1120430731188629):2.3973270021317026):0.5899982955636555);
 ---------------------
 seed: 79327 for run 4
-Fri 10 Jun 2016 01:22:57 PM CDT
+Wed Jun 15 11:17:10 2016
 
  BEGIN SNaQ for run 4, seed 79327 and hmax 0 changed starting topology by NNI move
 
@@ -106,7 +106,7 @@ Proportion	 -- 		 1.0		 0.0	 |	 -- 		 0.0		 0.0
 (2,3,((4,(6,5):1.1120432388482893):2.397326727288221,1):0.5899976883963428);
 ---------------------
 seed: 49770 for run 5
-Fri 10 Jun 2016 01:22:58 PM CDT
+Wed Jun 15 11:17:11 2016
 
  BEGIN SNaQ for run 5, seed 49770 and hmax 0 changed starting topology by NNI move
 
@@ -131,7 +131,7 @@ Proportion	 -- 		 1.0		 0.0	 |	 -- 		 0.0		 0.0
 (2,3,(1,((6,5):1.112043649953258,4):2.397326356449583):0.5899975851916991);
 ---------------------
 seed: 1399 for run 6
-Fri 10 Jun 2016 01:23:00 PM CDT
+Wed Jun 15 11:17:12 2016
 
  BEGIN SNaQ for run 6, seed 1399 and hmax 0 changed starting topology by NNI move
 
@@ -156,7 +156,7 @@ Proportion	 -- 		 1.0		 0.0	 |	 -- 		 0.0		 0.0
 (2,3,(((6,5):1.112043501223743,4):2.3973265384196196,1):0.5899971688901288);
 ---------------------
 seed: 75090 for run 7
-Fri 10 Jun 2016 01:23:02 PM CDT
+Wed Jun 15 11:17:13 2016
 
  BEGIN SNaQ for run 7, seed 75090 and hmax 0
 Begins heuristic optimization of network------
@@ -180,7 +180,7 @@ Proportion	 -- 		 1.0		 0.0	 |	 -- 		 0.0		 0.0
 (2,3,(1,(4,(6,5):1.1120430731188629):2.3973270021317026):0.5899982955636555);
 ---------------------
 seed: 23784 for run 8
-Fri 10 Jun 2016 01:23:03 PM CDT
+Wed Jun 15 11:17:14 2016
 
  BEGIN SNaQ for run 8, seed 23784 and hmax 0 changed starting topology by NNI move
 
@@ -205,7 +205,7 @@ Proportion	 -- 		 1.0		 0.0	 |	 -- 		 0.0		 0.0
 ((2,3):0.5899976373737591,(4,(6,5):1.1120432562510925):2.397326818816993,1);
 ---------------------
 seed: 77642 for run 9
-Fri 10 Jun 2016 01:23:05 PM CDT
+Wed Jun 15 11:17:15 2016
 
  BEGIN SNaQ for run 9, seed 77642 and hmax 0 changed starting topology by NNI move
 
@@ -230,7 +230,7 @@ Proportion	 -- 		 1.0		 0.1	 |	 -- 		 0.0		 0.0
 (2,(1,((5,6):1.1120418129444438,4):2.397326096073633):0.5900002102543491,3);
 ---------------------
 seed: 28469 for run 10
-Fri 10 Jun 2016 01:23:07 PM CDT
+Wed Jun 15 11:17:17 2016
 
  BEGIN SNaQ for run 10, seed 28469 and hmax 0
 Begins heuristic optimization of network------
@@ -254,6 +254,6 @@ Proportion	 -- 		 1.0		 0.0	 |	 -- 		 0.0		 0.0
 (2,3,(1,(4,(6,5):1.1120430731188629):2.3973270021317026):0.5899982955636555);
 ---------------------
 
-Fri 10 Jun 2016 01:23:08 PM CDT
+Wed Jun 15 11:17:18 2016
 MaxNet is (2,3,((4,(6,5):1.1120432388482893):2.397326727288221,1):0.5899976883963428); 
 with -loglik 61.27534223911577
