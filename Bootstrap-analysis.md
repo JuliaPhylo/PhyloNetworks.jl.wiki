@@ -24,7 +24,7 @@ or
 ```julia
 # boostrap from raxml's bootstrap gene trees
 bootTrees = readBootstrapTrees("astral/BSlistfiles")
-bootnet = bootsnaq(net0, bootTrees, hmax=1, nrep=100, filename="/snaq/bootsnaq1_raxmlboot")
+bootnet = bootsnaq(net0, bootTrees, hmax=1, nrep=100, filename="snaq/bootsnaq1_raxmlboot")
 ```
 
 If you close your session after having generated these bootstrap networks, you can
@@ -48,22 +48,24 @@ network, we simply extract the major tree (remove all hybrid edges
 with γ<0.5) from the reference network and from each bootstrap network,
 and then count the number of times a given edge appears in the bootstrap trees.
 ```julia
-BStable, tree1 = treeEdgesBootstrap(bootnet,net1)
+BSe_tree, tree1 = treeEdgesBootstrap(bootnet,net1)
 ```
-where `tree1` is the major tree in `net1` (the best network estimated with the original data), and `BStable` is a data frame with the bootstrap support for each edge.
+where `tree1` is the major tree in `net1` (the best network estimated with the original data)
+and `BSe_tree` is a data frame with the bootstrap support that each tree **e**dge is found
+in the major tree.
 
 We can plot this information on the reference tree or network.
 The image below shows that all the tree edges in the network have 100%
 bootstrap support. The last command will only label the edges with
 bootstrap support less than 100% (if any, for other examples).
 ```julia
-plot(tree1, edgeLabel=BStable)
-plot(net1,  edgeLabel=BStable)
-plot(net1, edgeLabel=BStable[BStable[:proportion] .< 100.0, :])
+plot(tree1, edgeLabel=BSe_tree)
+plot(net1,  edgeLabel=BSe_tree)
+plot(net1, edgeLabel=BSe_tree[BSe_tree[:proportion] .< 100.0, :])
 ```
 <br><img src="screenshots/treeBS.png" width="403">
 
-NOTE: `BStable` depends on edge numbers in the reference network `net1`,
+NOTE: `BSe_tree` depends on edge numbers in the reference network `net1`,
 and edge numbers change might change from session to session, depending
 on how the network is obtained: output of `snaq!`, or read from a file.
 So, you must run `treeEdgesBootstrap` and plot its results in the same session.
@@ -93,9 +95,9 @@ and we can plot both options.
 ```julia
 BSn, BSe, BSc, BSgam, BSedgenum = hybridBootstrapSupport(bootnet, net1);
 ```
-- `BSn` is a table of bootstrap frequencies associated to nodes
-- `BSe` is a table of bootstrap frequencies associated to edges, and
-- `BSc` describes the makeup of all clades.
+- `BSn` is a table of bootstrap frequencies associated to **n**odes
+- `BSe` is a table of bootstrap frequencies associated to **e**dges, and
+- `BSc` describes the makeup of all **c**lades.
 
 Let's go through the results step by step.
 We can now plot the percentage of bootstrap trees that have the same sister-hybrid
