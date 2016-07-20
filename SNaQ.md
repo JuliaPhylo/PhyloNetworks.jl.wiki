@@ -95,12 +95,13 @@ Suggestions
 ```julia
 net1 = snaq!(net0,buckyCF,hmax=1, filename="snaq/net1_bucky", runs=1)
 ```
+- Whenever possible, do many independent runs (default `runs=10`) to avoid getting stuck on local maxima. You do not need to do all runs sequentially, you can parallize by doing few runs on different computers.
 - Increase the number of hybridizations sequentially:
   `hmax=0,1,2,...`, and use the best network at `h-1` as starting
   point to estimate the best network at `h`.
 - For long jobs, run as a script in the terminal: `julia myscript.jl`,
   arguments are saved as a vector called `ARGS`
-- Whenever possible, do many independent runs (default `runs=10`) to avoid getting stuck on local maxima.
+
 
 Troubleshooting
 ---------------
