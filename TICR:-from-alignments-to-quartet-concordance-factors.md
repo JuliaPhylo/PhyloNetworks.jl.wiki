@@ -6,7 +6,7 @@ We assume that loci are already given.
 <!-- and that any recombination event within a locus did not change the tree topology at that locus.-->
 
 General instructions are given
-[here](https://github.com/crsl4/PhyloNetworks/blob/master/docs/ticr_howtogetQuartetCFs.md).
+[here](https://github.com/crsl4/PhyloNetworks/blob/master/docs/src/man/ticr_howtogetQuartetCFs.md).
 
 We are showing here the commands and results for the analysis of
 the data set in `baseline.gamma0.3_n300`.
