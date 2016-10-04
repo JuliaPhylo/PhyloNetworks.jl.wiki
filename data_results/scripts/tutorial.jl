@@ -95,7 +95,7 @@ std(BSgam[:,2])
 # ------- end of bootstrap -----------
 
 # TICR test: need to be in n15 folder
-cd("$(homedir())/Documents/phylo/talks/evolution2016/snaqTutorial/PhyloNetworksTutorial/data_results/n15.gamma0.30.20.2_n300")
+cd("$(homedir())/software/julia/git_laptop/PhyloNetworksTutorial.jl.wiki/data_results/n15.gamma0.30.20.2_n300")
 pwd()
 buckyCF = readTableCF("bucky-output/1_seqgen.CFs.csv") # read observed quartet CF
 net0b = readTopology("snaq/net0_bucky.out") # tree estimated earlier with snaq!
