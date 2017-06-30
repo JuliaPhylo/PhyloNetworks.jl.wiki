@@ -13,7 +13,8 @@
 # raxml.pl --seqdir=xxx/yyy --raxmldir=xxx --astraldir=xxx
 #
 # other options:
-# --numCores = number of cores to use. default 6
+# --numCores = number of cores to use by RAxML. default 6
+# --boot (default) or --noboot (not implemented!) to do RAxML bootstrap on each locus
 # --numboot = number of bootstrap reps. default 100
 # --conver2phylip (default) or --noconvert2phylip to convert nexus input files to phylip
 # --doastral (default) or --nodoastral to do or not do ASTRAL at the end.
@@ -33,6 +34,7 @@ use Carp;
 
 # ================= parameters ======================
 
+my $boot = 1; # boot=0 is not implemented, in fact!
 my $numboot = 100;
 my $numCores = 6;
 my $seqdir;   # directory where sequences are
@@ -46,6 +48,7 @@ my $astral = '~/apps/ASTRAL/Astral/astral.4.10.5.jar';
 
 # -------------- read arguments from command-line -----------------------
 GetOptions( 'numboot=i' => \$numboot,
+	    'boot!' => \$boot,
 	    'numCores=i' => \$numCores,
 	    'seqdir=s' => \$seqdir,
 	    'raxmldir=s' => \$raxmldir,
@@ -61,9 +64,9 @@ if ($convertphylip) {
     $phylipdir = $seqdir;
     $phylipdir =~ s/[^\/]+$//; # remove last directory
     $phylipdir .= "phylip";    # replace by 'phylip'
+    print "directory for phylip files: $phylipdir\n";
+    make_path $phylipdir unless(-d $phylipdir);
 }
-print "directory for phylip files: $phylipdir\n";
-make_path $phylipdir unless(-d $phylipdir);
 
 die "raxmldir not defined (for output)" if (not defined $raxmldir);
 die ("raxmldir should be only 1 level up\n") if ($raxmldir =~ /\//);
@@ -160,9 +163,10 @@ for my $ig (0 .. $#genes){
     my $infn = "../$seqdir/${genes[$ig]}";
     my $oufn = "${generoots[$ig]}";
     my $str = "$raxml  -T $numCores -m GTRGAMMA --HKY85  -f a -N $numboot";
-    $str .= " -p " . int(rand(10000));
-    $str .= " -x " . int(rand(10000));
-    $str .= " -s $infn -n $oufn";
+    # -f a: rapid bootstrap + search for best ML tree
+    $str .= " -p " . int(rand(10000)); # seed for randomized stepwise addition
+    $str .= " -x " . int(rand(10000)); # seed for rapid bootstrapping
+    $str .= " -s $infn -n $oufn";      # input/output file names
     print FHlog "starting RAxML for gene $ig...\n";
     print FHlog "$str\n";
     system($str);
