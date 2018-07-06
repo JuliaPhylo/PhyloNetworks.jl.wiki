@@ -124,7 +124,7 @@ std(BSgam[:,2])
 #------------------------------------------------
 
 # TICR test: need to be in n15 folder
-cd("../n15.gamma0.30.20.2_n300")
+cd("../../data_results/n15.gamma0.30.20.2_n300")
 pwd()
 buckyCF = readTableCF("bucky-output/1_seqgen.CFs.csv") # read observed quartet CF
 net0b = readTopology("snaq/net0_bucky.out") # tree estimated earlier with snaq!
@@ -135,21 +135,22 @@ fitCF0
 topologyQPseudolik!(net1b, buckyCF)         # update the fitted CFs under net1
 fitCF1 = fittedQuartetCF(buckyCF, :long)
 
+# fitCF = rename(fitCF0, :expCF => :expCF_net0); # rename column "expCF" to "expCF_net0"
+# fitCF[:expCF_net1] = fitCF1[:expCF];           # add new column "expCF_net1"
+# writetable("snaq/fittedCF.csv", fitCF)
+
 fitCF0[:h] = 0
 fitCF1[:h] = 1
 fitCF = vcat(fitCF0, fitCF1)
-fitCF = rename(fitCF0, :expCF => :expCF_net0); # rename column "expCF" to "expCF_net0"
-fitCF[:expCF_net1] = fitCF1[:expCF];         # add new column "expCF_net1"
 fitCF
-writetable("snaq/fittedCF.csv", fitCF)
 
-fitCF = rename(fitCF0
 
 using RCall
 @rlibrary ggplot2
-ggplot(fitCF, aes(x=:obsCF, y=:expCF_net0, group=:h)) + geom_point(alpha=0.1) +
-  xlab("CF observed in gene trees") + ylab("CF expected under tree (h=0)") +
-  facet_grid(~group)
+ggplot(fitCF, aes(x=:obsCF, y=:expCF)) + geom_point(alpha=0.1) +
+  xlab("CF observed in gene trees") + ylab("CF expected under tree (h=0) or network (h=1)") +
+  facet_grid(R"~h", labeller = label_both)
+ggsave("CFfit.png", height=4, width=7)
 
 
 ## now, move to R

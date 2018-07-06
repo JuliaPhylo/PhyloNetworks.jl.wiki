@@ -99,27 +99,45 @@ julia> fitCF
 │ 4095 │ 13  │ 1   │ 15  │ 14  │ 14_23   │ 0.970627   │ 0.92254    │ 0.922541   │
 ```
 We can read the table created in julia, `"snaq/fittedCF.csv"`, and plot
-it in different ways in R.
-```r
-> dat = read.csv("snaq/fittedCF.csv")
-> head(dat)
-  tx1 tx2 tx3 tx4 quartet      obsCF expCF_net0 expCF_net1
-1  10  12   7   9 "12_34" 0.36009333  0.2424256 0.33113774
-2  10  12   7   9 "13_24" 0.06480667  0.2424256 0.07221910
-3  10  12   7   9 "14_23" 0.57510000  0.5151489 0.59664316
-4  10  12   9  15 "12_34" 0.23671667  0.1272236 0.24523029
-5  10  12   9  15 "13_24" 0.70954000  0.7455528 0.69419886
-6  10  12   9  15 "14_23" 0.05374667  0.1272236 0.06057085
-> layout(matrix(1:2,1,2))
-> plot(expCF_net0~obsCF, data=dat, xlab="CF observed in gene trees",
-       ylab="CF fitted to a tree",         cex=0.5)
-> plot(expCF_net1~obsCF, data=dat, xlab="CF observed in gene trees",
-       ylab="CF fitted to a network, h=1", cex=0.5)
-```
-<br><img src="screenshots/fittedCFs.png" width="800">
+it in different ways outside of Julia. We will stay in Julia though, and
+arrange the fit to the 2 networks (h=0 and h=1) in a "long" format, and plot
+it within Julia but via R and ggplot.
 
-We see an improvement when a network is used, instead of a tree. The observed gene tree
-discordance (quartet CFs) is better explained using a network: points closer to the diagonal.
+```julia
+fitCF0[:h] = 0
+fitCF1[:h] = 1
+fitCF = vcat(fitCF0, fitCF1)
+fitCF
+```
+
+```
+8190×8 DataFrames.DataFrame
+│ Row  │ tx1 │ tx2 │ tx3 │ tx4 │ quartet │ obsCF      │ expCF     │ h │
+├──────┼─────┼─────┼─────┼─────┼─────────┼────────────┼───────────┼───┤
+│ 1    │ 10  │ 12  │ 7   │ 9   │ 12_34   │ 0.360093   │ 0.242426  │ 0 │
+│ 2    │ 10  │ 12  │ 7   │ 9   │ 13_24   │ 0.0648067  │ 0.242426  │ 0 │
+│ 3    │ 10  │ 12  │ 7   │ 9   │ 14_23   │ 0.5751     │ 0.515149  │ 0 │
+│ 4    │ 10  │ 12  │ 9   │ 15  │ 12_34   │ 0.236717   │ 0.127224  │ 0 │
+⋮
+│ 8187 │ 13  │ 9   │ 1   │ 6   │ 14_23   │ 2.0e-5     │ 0.001633  │ 1 │
+│ 8188 │ 13  │ 1   │ 15  │ 14  │ 12_34   │ 0.0176667  │ 0.0387295 │ 1 │
+│ 8189 │ 13  │ 1   │ 15  │ 14  │ 13_24   │ 0.01171    │ 0.0387295 │ 1 │
+│ 8190 │ 13  │ 1   │ 15  │ 14  │ 14_23   │ 0.970627   │ 0.922541  │ 1 │
+```
+
+```julia
+using RCall
+@rlibrary ggplot2
+ggplot(fitCF, aes(x=:obsCF, y=:expCF)) + geom_point(alpha=0.1) +
+  xlab("CF observed in gene trees") + ylab("CF expected under tree (h=0) or network (h=1)") +
+  facet_grid(R"~h", labeller = label_both)
+# ggsave("fittedCFs.png", height=4, width=7)
+```
+![fit of expected vs ovserved CFs](screenshots/fittedCFs.png)
+
+We see a clear improvement when a network is used, instead of a tree.
+The observed gene tree discordance (quartet CFs) is better explained
+using a network: points are closer to the diagonal.
 **Is this improvement significant?**
 The main statistical issue is the dependence between all these points.
 
