@@ -1,6 +1,5 @@
 PhyloNetworks Workshop
-- [home](https://github.com/crsl4/PhyloNetworks.jl/wiki/Home)
-<!-- - [requirements](https://github.com/crsl4/PhyloNetworks.jl/wiki/Workshop-Requirements) -->
+- [home](https://github.com/crsl4/PhyloNetworks.jl/wiki/Home) <!-- - [requirements](https://github.com/crsl4/PhyloNetworks.jl/wiki/Workshop-Requirements) -->
 - [example data](https://github.com/crsl4/PhyloNetworks.jl/wiki/Example-Data)
 - [TICR pipeline](https://github.com/crsl4/PhyloNetworks.jl/wiki/TICR:-from-alignments-to-quartet-concordance-factors):
   from sequences to quartet CFs
@@ -11,9 +10,9 @@ PhyloNetworks Workshop
   - [RAxML & ASTRAL](https://github.com/crsl4/PhyloNetworks.jl/wiki/Gene-Trees:-RAxML)
 - [PhyloNetworks](https://github.com/crsl4/PhyloNetworks.jl/wiki/PhyloNetworks:-estimate-&-plot-phylogenetic-networks):
   from quartet CFs or gene trees to phylogenetic networks
-  - [Introduction](https://github.com/crsl4/PhyloNetworks.jl/wiki/Introduction)
+  - [introduction](https://github.com/crsl4/PhyloNetworks.jl/wiki/Introduction)
   - [SNaQ](https://github.com/crsl4/PhyloNetworks.jl/wiki/SNaQ)
-  - [Choice of h](https://github.com/crsl4/PhyloNetworks.jl/wiki/Choice-of-number-of-hybridizations)
-  - [Bootstrap analysis](https://github.com/crsl4/PhyloNetworks.jl/wiki/Bootstrap-analysis)
+  - [choice of h](https://github.com/crsl4/PhyloNetworks.jl/wiki/Choice-of-number-of-hybridizations)
+  - [bootstrap analysis](https://github.com/crsl4/PhyloNetworks.jl/wiki/Bootstrap-analysis)
 - [TICR test](https://github.com/crsl4/PhyloNetworks.jl/wiki/TICR-test:-tree-versus-network%3F):
   is a population tree with ILS sufficient (vs network)?
