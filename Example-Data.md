@@ -1,4 +1,4 @@
-To follow along, download the input files. Two ways for this:
+There are two ways to download the input data files:
 
 - navigate to where you want the data, then clone the repository that
   contains both this tutorial and the files:
@@ -6,9 +6,7 @@ To follow along, download the input files. Two ways for this:
   `git clone https://github.com/crsl4/PhyloNetworks.jl.wiki.git`
 
   The repository will appear as a directory named `PhyloNetworks.jl.wiki`.
-  You should find inside the directory `data_results`. If you don't,
-  update the repository by entering it and then typing:
-  `git pull` or `git pull origin master`.
+  Inside, you should find a directory `data_results`.
 
 - or download and uncompress a tarball:
   [.zip](http://www.stat.wisc.edu/~ane/PhyloNetworks/data_results.zip)

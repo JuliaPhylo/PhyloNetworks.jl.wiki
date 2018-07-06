@@ -1,7 +1,6 @@
 PhyloNetworks Workshop
 - [home](https://github.com/crsl4/PhyloNetworks.jl/wiki/Home)
-- [requirements](https://github.com/crsl4/PhyloNetworks.jl/wiki/Workshop-Requirements)
-- [overview](https://github.com/crsl4/PhyloNetworks.jl/wiki/Overview)
+<!-- - [requirements](https://github.com/crsl4/PhyloNetworks.jl/wiki/Workshop-Requirements) -->
 - [example data](https://github.com/crsl4/PhyloNetworks.jl/wiki/Example-Data)
 - [TICR pipeline](https://github.com/crsl4/PhyloNetworks.jl/wiki/TICR:-from-alignments-to-quartet-concordance-factors):
   from sequences to quartet CFs

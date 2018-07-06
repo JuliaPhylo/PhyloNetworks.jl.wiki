@@ -2,7 +2,7 @@
 
 We will support Linux and Mac during the workshop.
 Julia runs on Windows, but far less smoothly so Windows support is not guaranteed.
-[Julia Box](https://www.juliabox.org/) is an online alternative that does *not* require
+[JuliaBox](http://juliabox.com) is an online alternative that does *not* require
 any installation (see below).
 
 ### Software installation
@@ -22,12 +22,14 @@ Please install these, prior to the workshop:
   to your path, or to have a link to it in a directory that is already in your path.
   For the first option on a Mac, you can open your bash profile (typically in `~/.bash_profile`)
   and add this line:
-  ```export PATH="$PATH:/Applications/Julia-0.4.5.app/Contents/Resources/julia/bin"```
+  ```export PATH="$PATH:/Applications/Julia-0.6.3.app/Contents/Resources/julia/bin"```
 
 
 - [PhyloNetworks](https://github.com/crsl4/PhyloNetworks.jl) package (for network estimation).
   To install it, simply open Julia (open the app or type `julia` on the command line)
   and do this: `Pkg.add("PhyloNetworks")`.
+  For plots, also install [PhyloPlots](https://github.com/cecileane/PhyloPlots.jl)
+  with `Pkg.add("PhyloPlots")`
 
 - [R](https://cran.r-project.org) (for TICR test)
 
@@ -44,23 +46,15 @@ Please install these, prior to the workshop:
 
 ### Julia Box
 
-This website [Julia Box](https://www.juliabox.org/) lets you run Julia within a browser:
-no set-up. It requires a browser only. Log in with any Google account.
+This website [JuliaBox](http://juliabox.com) lets you run Julia within a browser:
+no set-up. It requires a browser only. Log in with any Google or GitHub account.
 
-In the "Console" tab, type
-
-    /opt/julia-0.4.5/bin/julia
-    Pkg.add("PhyloNetworks")
-
-then click back to the "IJulia" notebook tab to run a new (or previously used) notebook.
+In the top main menu, click on "packages" to add `PhyloNetworks` and `PhyloPlots`
+(click on "Yours" and follow instructions).
+The upper right tab "New" will let you create folders, upload data, create
+a new IJulia notebooks etc.
 Your environment will be saved after you close your browser. Next time you log in
-with the same Google account, you will *not* need to reinstall PhyloNetworks
-(with `Pkg.add`) like the first time.
-
-To upload data files, click on the "Files" tab. You can then click back to the Console
-to create directories and organize your files in there, using a regular Unix shell.
-We can then use these (data) files in the Julia notebook, which will look like this
-in your browser.
+with the same account, you will *not* need to add PhyloNetworks like the first time.
 
 <br><img src="screenshots/juliabox.png" width="700">
 

@@ -1,88 +1,116 @@
-## julia script for the tutorial to follow along
-## from CF table (or gene trees), to estimated network
-## and bootstrap with summary
-## Claudia May 2016
+# julia script - PhyloNetworks wiki tutorial
+#------------------------------------------------
 
-Pkg.update()
 using PhyloNetworks
-using DataFrames
-using Gadfly
+using PhyloPlots # to plot networks
+using DataFrames # to read in data files directly
+
+# first steps with julia and networks
+#------------------------------------------------
+
 pwd() ## we need to be where tutorial files are: baseline.gamma0.3_n30
+cd("data_results/baseline.gamma0.3_n30") # or whatever is the correct path
 
 # read/write
 # note: the first time a function is called, it takes longer because it compiles
 net = readTopology("(((A,(B)#H1:::0.9),(C,#H1:::0.1)),D);")
 writeTopology(net)
+? writeTopology # type this directly, to get help and see all options
 
 # plot
-plot(net)
-# save a network plot as PDF
-p=plot(net)
-draw(PDF("plot.pdf",4inch,4inch),p)
+plot(net, :R);
+? plot
+plot(net, :R, tipOffset = 0.3);
+plot(net, :R, showEdgeNumber = true);
 
 # root the network on a different outgroup
 rootatnode!(net,"A")
 # plot again to see new root
-plot(net)
+plot(net, :R, showEdgeNumber = true);
 
 
-## SNaQ estimation:
+# network estimation with SNaQ
+#------------------------------------------------
+
 buckyCF = readTableCF("bucky-output/1_seqgen.CFs.csv")
 tre = readTopology("bucky-output/1_seqgen.QMC.tre")
 
-net0 = snaq!(tre,buckyCF,hmax=0, filename="snaq/net0_bucky", seed=123)
-net1 = snaq!(net0,buckyCF,hmax=1, filename="snaq/net1_bucky", seed=456)
-net2 = snaq!(net1,buckyCF,hmax=2, filename="snaq/net2_bucky", seed=789, runs=5)
+net0 = snaq!(tre,  buckyCF, hmax=0, filename="snaq/net0_bucky", seed=123)
+net1 = snaq!(net0, buckyCF, hmax=1, filename="snaq/net1_bucky", seed=456)
+addprocs(4)
+@everywhere using PhyloNetworks
+net2 = snaq!(net1, buckyCF, hmax=2, filename="snaq/net2_bucky", seed=789)
 
-plot(net0)
-plot(net1)
-plot(net2)
-plot(net1, showGamma=true)
+plot(net0, :R);
+rootatnode!(net0, "6")
+plot(net0, :R);
+rootatnode!(net1, "6")
+plot(net1, :R);
+rootatnode!(net2, "6")
+plot(net2, :R);
+plot(net1, :R, showNodeNumber=true);
+rotate!(net1, -3)
+plot(net1, :R);
+plot(net1, :R, showGamma=true);
 
- # troubleshooting:
+# output file
+; cat snaq/net1_bucky.out
+; cat snaq/net1_bucky.networks
+
+# troubleshooting:
 vnet = readMultiTopology("snaq/net1_bucky.networks")
-plot(vnet[1]) # best network
-rootatnode!(vnet[1],"6") ## outgroup=1
-plot(vnet[1])
-plot(vnet[2])
+plot(vnet[1], :R) # best network
+rootatnode!(vnet[1],"6")
 rootatnode!(vnet[2],"6")
-plot(vnet[2])
+plot(vnet[1], :R)
+plot(vnet[2], :R)
+# to see their likelihood scores:
+; less snaq/net1_bucky.networks
+; grep -Eo "with -loglik [0-9]+.[0-9]+" snaq/net1_bucky.networks
 
-## ---- end of part 1 ---------------
+# how to choose the complexity h: # reticulations
+#------------------------------------------------
 
-# choice of h
+using Gadfly
 scores = [net0.loglik, net1.loglik, net2.loglik]
 plot(x=collect(0:2), y=scores, Geom.point, Geom.line)
 
-# bootstrap from bucky's credibility intervals for CFs
+# bootstrap: here from bucky's credibility intervals for CFs
+#------------------------------------------------
+
 buckyDat = readtable("bucky-output/1_seqgen.CFs.csv")
 bootnet = bootsnaq(net0, buckyDat, hmax=1, nrep=100, filename="snaq/bootsnaq1_buckyCI")
 
 bootnet = readMultiTopology("snaq/bootsnaq1_buckyCI.out")
 length(bootnet)
 
-# summarizing bootstrap
+# summarizing bootstrap. first, re-read net1 from file
+net1 = readTopology("snaq/net1_bucky.out")
+rootatnode!(net1, "6")
+rotate!(net1, -4)
+
 BStable, tree1 = treeEdgesBootstrap(bootnet,net1)
-plot(tree1)
+plot(tree1, :R);
 showall(BStable)
 BStable[BStable[:proportion] .< 1.0, :]
-plot(tree1, edgeLabel=BStable)
-plot(net1,  edgeLabel=BStable)
-plot(net1, edgeLabel=BStable[BStable[:proportion] .< 100.0, :])
+plot(tree1, :R, edgeLabel=BStable);
+plot(net1,  :R, edgeLabel=BStable);
+plot(net1,  :R, edgeLabel=BStable[BStable[:proportion] .< 100.0, :]);
 
 
 BSn, BSe, BSc, BSgam, BSedgenum = hybridBootstrapSupport(bootnet, net1);
 
 # Percentage of bootstrap trees with an edge from the same sister clade to the same hybrid clade:
-plot(net1, edgeLabel=BSe[[:edge,:BS_hybrid_edge]])
+plot(net1, :R, edgeLabel=BSe[[:edge,:BS_hybrid_edge]]);
 BSe # bootstrap frequencies associated to edges
 BSc # makeup of all clades
-BSc[:taxa][BSc[:H7]] # list of taxa in this clade
+BSc[:taxa][BSc[:c_14]] # list of taxa in new clade "c_14"
+BSc[:taxa][BSc[:H7]]   # list of taxa in this clade
 
 # Bootstrap support for the full reticulation relationships in the network, one at each hybrid node (support for same hybrid with same sister clades)
-plot(net1, nodeLabel=BSn[[:hybridnode,:BS_hybrid_samesisters]])
+plot(net1, :R, nodeLabel=BSn[[:hybridnode,:BS_hybrid_samesisters]]);
 # Bootstrap support for hybrid clades, shown on the parent edge of each node with positive hybrid support
-plot(net1, edgeLabel=BSn[BSn[:BS_hybrid].>0, [:edge,:BS_hybrid]])
+plot(net1, :R, edgeLabel=BSn[BSn[:BS_hybrid].>0, [:edge,:BS_hybrid]]);
 BSn # bootstrap frequencies associated to nodes
 
 
@@ -92,10 +120,11 @@ maximum(BSgam[:,2])
 mean(BSgam[:,2])
 std(BSgam[:,2])
 
-# ------- end of bootstrap -----------
+# TICR test: does a given tree fit the CF data?
+#------------------------------------------------
 
 # TICR test: need to be in n15 folder
-cd("$(homedir())/software/julia/git_laptop/PhyloNetworksTutorial.jl.wiki/data_results/n15.gamma0.30.20.2_n300")
+cd("../n15.gamma0.30.20.2_n300")
 pwd()
 buckyCF = readTableCF("bucky-output/1_seqgen.CFs.csv") # read observed quartet CF
 net0b = readTopology("snaq/net0_bucky.out") # tree estimated earlier with snaq!
@@ -106,9 +135,21 @@ fitCF0
 topologyQPseudolik!(net1b, buckyCF)         # update the fitted CFs under net1
 fitCF1 = fittedQuartetCF(buckyCF, :long)
 
-fitCF = rename(fitCF0, :expCF, :expCF_net0); # rename column "expCF" to "expCF_net0"
+fitCF0[:h] = 0
+fitCF1[:h] = 1
+fitCF = vcat(fitCF0, fitCF1)
+fitCF = rename(fitCF0, :expCF => :expCF_net0); # rename column "expCF" to "expCF_net0"
 fitCF[:expCF_net1] = fitCF1[:expCF];         # add new column "expCF_net1"
 fitCF
 writetable("snaq/fittedCF.csv", fitCF)
+
+fitCF = rename(fitCF0
+
+using RCall
+@rlibrary ggplot2
+ggplot(fitCF, aes(x=:obsCF, y=:expCF_net0, group=:h)) + geom_point(alpha=0.1) +
+  xlab("CF observed in gene trees") + ylab("CF expected under tree (h=0)") +
+  facet_grid(~group)
+
 
 ## now, move to R
