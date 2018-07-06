@@ -9,7 +9,7 @@ To run RAxML on each gene, we can use the script `raxml.pl` in the `script/` fol
 To do so, still from the data folder `baseline.gamma0.3_n300/`, we first uncompress
 the tarball that has the alignments in nexus format. The script won't do this for us
 unfortunately. Also, to keep (thousands of) files organized, we uncompress these files
-in a folder `nexus/` within our `inut/` folder:
+in a folder `nexus/` within our `input/` folder:
 
     mkdir input/nexus
     tar -xzf input/1_seqgen.tar.gz -C input/nexus
@@ -53,7 +53,29 @@ after RAxML by default):
 ```
 $ ls astral/
 BSlistfiles		astral.screenlog	astral.tre
+```
 
+Note: the `astral` command in the script
+**assumes that there is a single individual per species**.
+If your data has multiple alleles or individual per species, ASTRAL will need
+to be given a mapping file, to know which individuals map to which species.
+In this case, we can run `raxml.pl` without the final `astral` step:
+```shell
+../scripts/raxml.pl --seqdir=input/nexus --raxmldir=raxml --nodoastral > mylog 2>&1 &
+```
+The script will still print at the end of its log file which ASTRAL command
+it would have run, but did not actually run.
+Copy this command (which will have the correct path to the input files for ASTRAL),
+and add to it the option that gives the mapping file. Then just run it 'by hand'.
+
+In our example, we had a single individual per species, so the ASTRAL command
+that the script ran was just what we needed. In the output `.tre` file,
+we have 100 bootstrap species trees, and another 2 extra trees: the original
+species tree (on the original gene trees) twice: first with edges annotated
+with bootstrap values, second with edges annotated with bootstrap values and
+edge lengths (in coalescent units).
+
+```shell
 $ head -3 astral/astral.tre 
 (3,(4,((5,6)1:0.5764721782579237,(2,1)1:2.483246898369636)1:1.154550029033082)); 
 (3,(4,((5,6)1:0.6311555045319776,(2,1)1:2.68060633252813)1:1.1234191104379085)); 
@@ -68,7 +90,7 @@ $ tail -n 5 astral/astral.tre
 ```
 In this `astral/` folder, we also have the list of all bootstrap RAxML files, which was needed
 for ASTRAL, and which will be reused in PhyloNetworks to get bootstrap species networks:
-```
+```shell
 $ head astral/BSlistfiles 
 raxml/bootstrap/RAxML_bootstrap.1_seqgen1
 raxml/bootstrap/RAxML_bootstrap.1_seqgen10

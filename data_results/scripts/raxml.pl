@@ -68,12 +68,12 @@ if ($convertphylip) {
     make_path $phylipdir unless(-d $phylipdir);
 }
 
-die "raxmldir not defined (for output)" if (not defined $raxmldir);
+die "a directory for RAxML output should be specified with the --raxmldir option" if (not defined $raxmldir);
 die ("raxmldir should be only 1 level up\n") if ($raxmldir =~ /\//);
 make_path $raxmldir unless(-d $raxmldir);
 my $logfile = "$raxmldir/raxml.pl.log";
 
-die "astraldir not defined (for output)" if ($doastral and (not defined $astraldir));
+die "a directory for ASTRAL output should be specified with the --astraldir option" if ($doastral and (not defined $astraldir));
 $astraldir = "astral" if !defined($astraldir);
 make_path $astraldir if !(-d $astraldir);
 
