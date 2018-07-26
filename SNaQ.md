@@ -70,27 +70,42 @@ using PhyloPlots
 plot(net0, :R);
 ```
 
+again, if a plot window didn't pop up, an alternative is to save the plot
+as a pdf and open it outside of julia:
+
+```julia
+R"pdf"("plot3-net1.pdf", width=3, height=3);
+plot(net0, :R);
+R"dev.off()";
+```
+
 But taxon 6 was the outgroup, and it does not show as an outgroup.
 This is okay, because SNaQ infers an *unrooted* (or rather, semi-rooted)
 network. Let's reroot all of our networks with our outgroup.
 
 ```julia
+# R"pdf"("plot4-net012.pdf", width=3, height=8); # to save as pdf if needed
+# R"layout(matrix(1:3,1,3))"; # to have a panel of 3 plots in 1 figure
 rootatnode!(net0, "6")
 plot(net0, :R);
 rootatnode!(net1, "6")
 plot(net1, :R);
 rootatnode!(net2, "6")
 plot(net2, :R);
+# R"dev.off()";
 ```
 
 The minor hybrid edge crosses other edges, so let's rotate the top/down
 sisters to make the plot nicer. First, we need to know the number of
 the node around which we want to rotate edges.
 ```julia
+# R"pdf"("plot5-net1.pdf", width=3, height=8); # to save as pdf if needed
+# R"layout(matrix(1:3,1,3))";                  # for 3 plots in 1 figure
 plot(net1, :R, showNodeNumber=true);
 rotate!(net1, -3)
 plot(net1, :R);
 plot(net1, :R, showGamma=true);
+# R"dev.off()";
 ```
 <!-- R"png('../../screenshots/net1_gamma.png', width=384, height=288); par(mar=c(0,0,0,0))"; R"dev.off()" -->
 ![SNaQ net h=1](screenshots/net1_gamma.png)
@@ -174,11 +189,14 @@ Recall:
   (more [here](http://crsl4.github.io/PhyloNetworks.jl/latest/man/fixednetworkoptim/#candidate-networks-compatible-with-a-known-outgroup)).
   ```julia
   vnet = readMultiTopology("snaq/net1_bucky.networks")
+  # R"pdf"("plot6-boot.pdf", width=3, height=8); # to save as pdf if needed
+  # R"layout(matrix(1:3,1,3))";
   plot(vnet[1], :R) # best network
   rootatnode!(vnet[1],"6")
   rootatnode!(vnet[2],"6")
   plot(vnet[1], :R)
   plot(vnet[2], :R)
+  # R"dev.off()";
   ```
   to see their likelihood scores of these alternative networks:
   ```julia

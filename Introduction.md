@@ -44,8 +44,27 @@ example, we can plot it with:
 
 ```julia
 using PhyloPlots
-plot(net, :R)
+plot(net, :R);
 ```
+
+This should open up a new window containing the plot.
+This might not work on a remote cluster, if windows are not "forwarded"
+from the remote machine to the local machine (`X` or `X11` forwarding).
+An altertive is to create a pdf (for example) with the plot, and then go fetch
+that pdf file:
+
+```julia
+using RCall
+R"pdf"("plot1.pdf", width=3, height=3);
+plot(net, :R);
+R"dev.off"();
+```
+
+To see that a pdf file was created, a first step can be to type `;`
+at the julia prompt: this changes the prompt to a shell prompt,
+and then we can type any shell command, such as `ls` or `ls plot*`
+to see if our file was indeed created, or some other command
+to open it or transfer it back.
 
 The hybrid edges are displayed in blue: dark blue for the major edge,
 and light blue for the minor edge.
@@ -56,7 +75,9 @@ to get help and options on the plot function.
 We can also change the root placement to a different edge or node, or to an outgroup.
 ```julia
 rootatnode!(net,"A")
+# R"pdf"("plot2.pdf", width=3, height=3) # uncomment to save as pdf
 plot(net, :R)
+# R"dev.off"
 ```
 
 Warning: we need to be careful with the placement of the root, because

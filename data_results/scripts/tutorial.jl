@@ -19,6 +19,15 @@ writeTopology(net)
 
 # plot
 plot(net, :R);
+
+using RCall
+R"pdf"("plot1.pdf", width=3, height=3)
+plot(net, :R);
+R"dev.off"
+
+; ls
+; ls plot*
+
 ? plot
 plot(net, :R, tipOffset = 0.3);
 plot(net, :R, showEdgeNumber = true);
@@ -26,7 +35,9 @@ plot(net, :R, showEdgeNumber = true);
 # root the network on a different outgroup
 rootatnode!(net,"A")
 # plot again to see new root
+R"pdf"("plot2.pdf", width=3, height=3); # uncomment to save as pdf
 plot(net, :R, showEdgeNumber = true);
+R"dev.off()";
 
 
 # network estimation with SNaQ
@@ -41,17 +52,26 @@ addprocs(4)
 @everywhere using PhyloNetworks
 net2 = snaq!(net1, buckyCF, hmax=2, filename="snaq/net2_bucky", seed=789)
 
+R"pdf"("plot3-net1.pdf", width=3, height=3);
 plot(net0, :R);
+R"dev.off()";
+
+R"pdf"("plot4-net012.pdf", width=3, height=8); # to save as pdf if needed
+R"layout(matrix(1:3,1,3))"
 rootatnode!(net0, "6")
 plot(net0, :R);
 rootatnode!(net1, "6")
 plot(net1, :R);
 rootatnode!(net2, "6")
 plot(net2, :R);
+
+R"pdf"("plot5-net1.pdf", width=3, height=3); # to save as pdf if needed
+R"layout(matrix(1:3,1,3))";
 plot(net1, :R, showNodeNumber=true);
 rotate!(net1, -3)
 plot(net1, :R);
 plot(net1, :R, showGamma=true);
+R"dev.off()";
 
 # output file
 ; cat snaq/net1_bucky.out
@@ -60,10 +80,13 @@ plot(net1, :R, showGamma=true);
 # troubleshooting:
 vnet = readMultiTopology("snaq/net1_bucky.networks")
 plot(vnet[1], :R) # best network
+R"pdf"("plot6-boot.pdf", width=3, height=8); # to save as pdf if needed
+R"layout(matrix(1:3,1,3))";
 rootatnode!(vnet[1],"6")
 rootatnode!(vnet[2],"6")
 plot(vnet[1], :R)
 plot(vnet[2], :R)
+R"dev.off()";
 # to see their likelihood scores:
 ; less snaq/net1_bucky.networks
 ; grep -Eo "with -loglik [0-9]+.[0-9]+" snaq/net1_bucky.networks
