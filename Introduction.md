@@ -34,7 +34,8 @@ length:bootstrap support:inheritance probability`.
 
 In Julia:
 ```julia
-using PhyloNetworks
+using PhyloNetworks  # needed in each new julia session. the first time takes a while
+using PhyloPlots
 net = readTopology("(((A,(B)#H1:::0.9),(C,#H1:::0.1)),D);")
 writeTopology(net)
 ```
@@ -43,11 +44,10 @@ writeTopology(net)
 example, we can plot it with:
 
 ```julia
-using PhyloPlots
 plot(net, :R);
 ```
 
-This should open up a new window containing the plot. Do **not** close it!
+This should open up a new window containing the plot. **Do not close this plot window!**
 Future plots will need to use the same window.
 
 This new window might not appear on a remote cluster, if windows are not "forwarded"

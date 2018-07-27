@@ -16,7 +16,7 @@ in a folder `nexus/` within our `input/` folder:
 
 We can then run the script, which is not parallelized by the way and cannot send jobs to a
 cluster (unlike the scripts from TICR).
-RAxML sends a lot of output to the screen, 300 times if we have 300 genes, so we
+RAxML sends a lot of output to the screen, 30 times if we have 30 genes, so we
 redirect this overwhelming output (and any possible error message) to a file `mylog` like this:
 ```
 ../scripts/raxml.pl --seqdir=input/nexus --raxmldir=raxml --astraldir=astral > mylog 2>&1 &
@@ -29,24 +29,24 @@ $ ls raxml/
 besttrees.tgz	besttrees.tre	bootstrap	contrees.tgz	raxml.pl.log
 
 $ head -n 4 raxml/besttrees.tre
-((3:0.03722741374604016107,((1:0.00200161809596385333,2:0.00201350363534626934):0.02244234032100871773,4:0.01019471115416328323):0.00892507159858969140):0.01108038091781409287,5:0.05741592338682129787,6:0.06219449652861407801):0.0;
-(((2:0.01227567249720099701,1:0.01840652224788371163):0.01469961352294601314,(3:0.00599379238893725259,4:0.00409652386305139546):0.02927896686177304530):0.00889065450733303973,5:0.03875872627548612032,6:0.07170201496079345316):0.0;
-(((4:0.01028714366807356555,3:0.00183212712076471769):0.01214201212353699204,(1:0.00403084968085533086,2:0.00605548655541476161):0.01076366509971924193):0.01687768622690864057,5:0.06258702709089380978,6:0.08608073372761951281):0.0;
-((1:0.00390601028837478034,2:0.01433216163343447279):0.02778992481020635397,((4:0.01423422190143536215,3:0.00409243847219765196):0.03425648595931906487,5:0.03106362878596600346):0.01154330379556680469,6:0.04409154556286316168):0.0;
+(((4:0.01015732493562751526,3:0.01431694705110660507):0.01028775678308786225,(1:0.00197193126842715389,2:0.00810229112284156609):0.01021762708823881899):0.02482468034550755487,5:0.03813009647365416671,6:0.07829158619530514340):0.0;
+((3:0.01822494774942512788,(5:0.02442835505708105398,4:0.01822832410801497258):0.00000100000050002909):0.03638839679233905194,(2:0.00571736034091331266,1:0.00451901895337002840):0.04118871647981920542,6:0.08034263217082675268):0.0;
+(((4:0.00606576976462778941,3:0.00607447630066324223):0.00338289128901973421,5:0.01486951087863153456):0.04130627869590708379,(1:0.00000100000050002909,2:0.00601218297756087993):0.04083936720011970695,6:0.05249779132102743578):0.0;
+(6:0.05336929993901522173,((3:0.00402917441342817879,4:0.00403066318961684770):0.00659185294481937686,(1:0.00403034039908813698,2:0.00203303117370299017):0.01635211316824565497):0.02577384948609293819,5:0.05669026111440958471):0.0;
 ```
 We also have a new folder `raxml/boostrap/` containing one bootstrap tree file per gene:
 ```
 $ ls raxml/bootstrap/ | head
 RAxML_bootstrap.1_seqgen1
 RAxML_bootstrap.1_seqgen10
-RAxML_bootstrap.1_seqgen100
-RAxML_bootstrap.1_seqgen101
-RAxML_bootstrap.1_seqgen102
-RAxML_bootstrap.1_seqgen103
-RAxML_bootstrap.1_seqgen104
-RAxML_bootstrap.1_seqgen105
-RAxML_bootstrap.1_seqgen106
-RAxML_bootstrap.1_seqgen107
+RAxML_bootstrap.1_seqgen11
+RAxML_bootstrap.1_seqgen12
+RAxML_bootstrap.1_seqgen13
+RAxML_bootstrap.1_seqgen14
+RAxML_bootstrap.1_seqgen15
+RAxML_bootstrap.1_seqgen16
+RAxML_bootstrap.1_seqgen17
+RAxML_bootstrap.1_seqgen18
 ```
 and we have a new folder `astral/` that has the results from ASTRAL (which the script runs
 after RAxML by default):
@@ -63,9 +63,15 @@ In this case, we can run `raxml.pl` without the final `astral` step:
 ```shell
 ../scripts/raxml.pl --seqdir=input/nexus --raxmldir=raxml --nodoastral > mylog 2>&1 &
 ```
+
 The script will still print at the end of its log file which ASTRAL command
-it would have run, but did not actually run.
-Copy this command (which will have the correct path to the input files for ASTRAL),
+it would have run, but did not actually run:
+```bash
+$ tail -n 2 raxml/raxml.pl.log
+astral could be run with:
+java -jar astral -i raxml/besttrees.tre -b astral/BSlistfiles -r 100 -o astral/astral.tre > astral/astral.screenlog 2>&1
+```
+Copy this command (which has the appropriate path to the input files for ASTRAL),
 and add to it the option that gives the mapping file. Then just run it 'by hand'.
 
 In our example, we had a single individual per species, so the ASTRAL command
@@ -76,7 +82,7 @@ with bootstrap values, second with edges annotated with bootstrap values and
 edge lengths (in coalescent units).
 
 ```shell
-$ head -3 astral/astral.tre 
+$ head -3 astral/astral.tre
 (3,(4,((5,6)1:0.5764721782579237,(2,1)1:2.483246898369636)1:1.154550029033082)); 
 (3,(4,((5,6)1:0.6311555045319776,(2,1)1:2.68060633252813)1:1.1234191104379085)); 
 (3,(4,((5,6)1:0.6172017897581119,(2,1)1:2.68060633252813)1:1.1157854855828375)); 
@@ -94,14 +100,14 @@ for ASTRAL, and which will be reused in PhyloNetworks to get bootstrap species n
 $ head astral/BSlistfiles 
 raxml/bootstrap/RAxML_bootstrap.1_seqgen1
 raxml/bootstrap/RAxML_bootstrap.1_seqgen10
-raxml/bootstrap/RAxML_bootstrap.1_seqgen100
-raxml/bootstrap/RAxML_bootstrap.1_seqgen101
-raxml/bootstrap/RAxML_bootstrap.1_seqgen102
-raxml/bootstrap/RAxML_bootstrap.1_seqgen103
-raxml/bootstrap/RAxML_bootstrap.1_seqgen104
-raxml/bootstrap/RAxML_bootstrap.1_seqgen105
-raxml/bootstrap/RAxML_bootstrap.1_seqgen106
-raxml/bootstrap/RAxML_bootstrap.1_seqgen107
+raxml/bootstrap/RAxML_bootstrap.1_seqgen11
+raxml/bootstrap/RAxML_bootstrap.1_seqgen12
+raxml/bootstrap/RAxML_bootstrap.1_seqgen13
+raxml/bootstrap/RAxML_bootstrap.1_seqgen14
+raxml/bootstrap/RAxML_bootstrap.1_seqgen15
+raxml/bootstrap/RAxML_bootstrap.1_seqgen16
+raxml/bootstrap/RAxML_bootstrap.1_seqgen17
+raxml/bootstrap/RAxML_bootstrap.1_seqgen18
 ```
 Now that we got all our results with no error, we can remove the uninteresting
 output from RAxML in `mylog`:

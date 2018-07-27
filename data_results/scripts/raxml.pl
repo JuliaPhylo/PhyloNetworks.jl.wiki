@@ -44,7 +44,7 @@ my $astraldir;
 my $convertphylip = 1;
 my $doastral = 1;
 my $raxml = 'raxmlHPC-PTHREADS-AVX'; # executable
-my $astral = '~/apps/ASTRAL/Astral/astral.4.10.5.jar';
+my $astral = '/class/molevol-software/astral-5.5.2/astral.5.5.2.jar'; # adapt to your system
 
 # -------------- read arguments from command-line -----------------------
 GetOptions( 'numboot=i' => \$numboot,
