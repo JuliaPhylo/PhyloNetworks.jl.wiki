@@ -1,4 +1,4 @@
-We want to analyze each of all 300 loci with MrBayes.
+We want to analyze each of the 30 loci with MrBayes.
 First, make sure you have MrBayes installed:
 ```
 $ which mb

@@ -9,7 +9,7 @@ General instructions are given
 [here](http://crsl4.github.io/PhyloNetworks.jl/latest/man/ticr_howtogetQuartetCFs/#TICR-pipeline-1).
 
 We are showing here the commands and results for the analysis of
-the data set in `baseline.gamma0.3_n300`.
+the data set in `baseline.gamma0.3_n30`.
 
 Go to:
 

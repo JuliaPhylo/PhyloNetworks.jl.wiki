@@ -6,7 +6,7 @@ The advantage of MrBayes+BUCKy is that uncertainty in gene trees is reduced and
 integrated out to estimate quartet concordance factors. But it's slower.
 
 To run RAxML on each gene, we can use the script `raxml.pl` in the `script/` folder.
-To do so, still from the data folder `baseline.gamma0.3_n300/`, we first uncompress
+To do so, still from the data folder `baseline.gamma0.3_n30/`, we first uncompress
 the tarball that has the alignments in nexus format. The script won't do this for us
 unfortunately. Also, to keep (thousands of) files organized, we uncompress these files
 in a folder `nexus/` within our `input/` folder:
