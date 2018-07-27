@@ -20,8 +20,10 @@ Ended working at  Mon May 23 09:44:12 2016
 
 Quartet Max Cut complete, tree located in '1_seqgen.QMC.tre'.
 ```
+
 I like to organize results, so I'll place this tree in the bucky folder:
 
+    $ cat 1_seqgen.QMC.tre
     $ mv 1_seqgen.QMC.tre bucky-output
     $ ls bucky-output/
     1_seqgen.BUCKy.tar 1_seqgen.CFs.csv 1_seqgen.QMC.tre 1_seqgen.mb.tar 1_seqgen.mbsum.tar.gz

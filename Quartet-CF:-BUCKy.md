@@ -25,10 +25,10 @@ $ ls
 input	bucky-output	mb-output
 
 $ ls bucky-output/
-1_seqgen.BUCKy.tar	1_seqgen.mb.tar
-1_seqgen.CFs.csv	1_seqgen.mbsum.tar.gz
+1_seqgen.BUCKy.tar  1_seqgen.mb.tar
+1_seqgen.CFs.csv    1_seqgen.mbsum.tar.gz
 ```
-and a `.csv` file (spreadsheet) listing all the 4-taxon sets and their estimated quartet
+The `.csv` file (spreadsheet) lists all the 4-taxon sets and their estimated quartet
 concordance factors:
 ```
 $ column -s, -t bucky-output/1_seqgen.CFs.csv
@@ -59,7 +59,7 @@ like a first estimate of a species tree. We can use a tree from Quartet MaxCut (
 Alternatively, we can run RAxml on each locus and then run ASTRAL
 [(here)](https://github.com/crsl4/PhyloNetworks.jl/wiki/Gene-Trees:-RAxML).
 
-Back to bucky analyses: If the tree samples from MrBayes have already been summarized with
+Back to BUCKy analyses: If the tree samples from MrBayes have already been summarized with
 `mbsum`, the script `bucky.pl` can take these in (instead of tree samples from MrBayes)
 using the option `-s`. In this case, the output files from `mbsum` need to be bundled together,
 like this for instance: `tar czf my-mbsum.tar.gz *.in` if the `mbsum` files end with `.in`.

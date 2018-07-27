@@ -51,6 +51,9 @@ This file might look like this:
 The script created a new directory named `mb-output` (like we asked above),
 which contains a compressed tarball of all MrBayes output: `mb-output/1_seqgen.mb.tar`
 ```
+$ ls
+input  mb-output
+
 $ ls mb-output/
 1_seqgen.mb.tar	1_seqgen.tar.gz
 
