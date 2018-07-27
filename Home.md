@@ -54,3 +54,18 @@ between the species in the alignments
    - test if a population tree with the coalescent (ILS only) is adequate
      to explain the quartet concordance factors
    - identify taxa involved in outlier quartets
+
+## Set-up
+
+Software was installed on the MBL cluster, but you need to load the corresponding
+module. Also, to get plotting windows popping up on your local machine, log into
+the cluster with the `-X` option:
+
+```bash
+ssh -X username@class-xx.jbpc-np.mbl.edu
+xclock
+module load phylonetworks
+```
+
+xclock should open a small window with the clock: just check that you get it.
+You can close it then.

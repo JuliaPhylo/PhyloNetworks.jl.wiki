@@ -225,6 +225,7 @@ keep the last tree: number 102. That's because ASTRAL outputs the 100 bootstrap 
 first, then their consensus, and finally the tree from the original data annotated with
 node support and branch lengths.
 ```r
+> library(phylolm)
 > astraltree = read.tree("astral/astral.tre")[[102]]
 > astraltree
 
