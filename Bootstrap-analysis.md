@@ -17,15 +17,23 @@ Bootstrap analysis
 
 ```julia
 # bootstrap from bucky's credibility intervals for CFs
-buckyDat = readtable("bucky-output/1_seqgen.CFs.csv")
-bootnet = bootsnaq(net0, buckyDat, hmax=1, nrep=100, filename="snaq/bootsnaq1_buckyCI")
+using CSV
+buckyDat = CSV.read("bucky-output/1_seqgen.CFs.csv")
+bootnet = bootsnaq(net0, buckyDat, hmax=1, nrep=50, runs=3,
+                   filename="snaq/bootsnaq1_buckyCI")
 ```
 or
 ```julia
 # boostrap from raxml's bootstrap gene trees
 bootTrees = readBootstrapTrees("astral/BSlistfiles")
-bootnet = bootsnaq(net0, bootTrees, hmax=1, nrep=100, filename="snaq/bootsnaq1_raxmlboot")
+bootnet = bootsnaq(net0, bootTrees, hmax=1, nrep=50, runs=3,
+                   filename="snaq/bootsnaq1_raxmlboot")
 ```
+
+These settings are to make calculations faster. For a real data set,
+up the number of bootstrap replicates to 100 or more, by changing `nrep`.
+Also increase the number of independent search runs per replicate, `runs`
+or just remove the `runs` option to get the default 10 runs.
 
 If you close your session after having generated these bootstrap networks, you can
 read them from the output file later, in a new session.

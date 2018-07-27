@@ -94,15 +94,16 @@ R"dev.off()";
 # how to choose the complexity h: # reticulations
 #------------------------------------------------
 
-using Gadfly
-scores = [net0.loglik, net1.loglik, net2.loglik]
-plot(x=collect(0:2), y=scores, Geom.point, Geom.line)
+using RCall
+R"pdf"("score-vs-h.pdf", width=4, height=4)
+R"plot"(x=0:2, y=scores, var"type"="b", xlab="number of hybridizations h", ylab="network score")
+R"dev.off()"
 
 # bootstrap: here from bucky's credibility intervals for CFs
 #------------------------------------------------
 
 buckyDat = readtable("bucky-output/1_seqgen.CFs.csv")
-bootnet = bootsnaq(net0, buckyDat, hmax=1, nrep=100, filename="snaq/bootsnaq1_buckyCI")
+bootnet = bootsnaq(net0, buckyDat, hmax=1, nrep=50, runs=3, filename="snaq/bootsnaq1_buckyCI")
 
 bootnet = readMultiTopology("snaq/bootsnaq1_buckyCI.out")
 length(bootnet)
@@ -158,9 +159,10 @@ fitCF0
 topologyQPseudolik!(net1b, buckyCF)         # update the fitted CFs under net1
 fitCF1 = fittedQuartetCF(buckyCF, :long)
 
-# fitCF = rename(fitCF0, :expCF => :expCF_net0); # rename column "expCF" to "expCF_net0"
-# fitCF[:expCF_net1] = fitCF1[:expCF];           # add new column "expCF_net1"
-# writetable("snaq/fittedCF.csv", fitCF)
+fitCF = rename(fitCF0, :expCF => :expCF_net0); # rename column "expCF" to "expCF_net0"
+fitCF[:expCF_net1] = fitCF1[:expCF];           # add new column "expCF_net1"
+using CSV
+CSV.write("snaq/fittedCF.csv", fitCF)
 
 fitCF0[:h] = 0
 fitCF1[:h] = 1

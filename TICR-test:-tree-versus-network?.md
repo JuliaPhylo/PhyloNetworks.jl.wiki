@@ -74,7 +74,8 @@ the CFs expected under a species tree, and the CFs expected under a network with
 using DataFrames
 fitCF = rename(fitCF0, :expCF, :expCF_net0); # rename column "expCF" to "expCF_net0"
 fitCF[:expCF_net1] = fitCF1[:expCF];         # add new column "expCF_net1"
-writetable("snaq/fittedCF.csv", fitCF)       # export to .csv file
+using CSV
+CSV.write("snaq/fittedCF.csv", fitCF)        # export to .csv file
 ```
 it looks like this:
 
