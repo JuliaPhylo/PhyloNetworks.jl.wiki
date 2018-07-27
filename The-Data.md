@@ -33,7 +33,9 @@ cat nexus/1_seqgen1.nex
 less -S nexus/1_seqgen1.nex
 ```
 
-It looks like this,
+(type `q` to quit viewing the file)
+
+The alignment looks like this,
 showing only 6 taxa and 500 bp (for faster analyses during the workshop)
 -- and yes these data were simulated:
 <!-- <br><img src="screenshots/locus1.png" width="403"> -->
