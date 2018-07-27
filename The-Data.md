@@ -19,8 +19,23 @@ $ tar -ztf input/1_seqgen.tar.gz
 1_seqgen8.nex
 1_seqgen9.nex
 ```
-The first alignment in `input/1_seqgen.tar.gz/1_seqgen1.nex` looks like this,
-showing only 6 taxa and 500 bp (for faster analyses during the workshop):
+
+Let's look at the first alignment in `input/1_seqgen.tar.gz/1_seqgen1.nex`.
+We can decompress the nexus files into a new folder that we will call `nexus`,
+then look at the first alignment:
+
+```bash
+cd input
+mkdir nexus
+tar -xzvf 1_seqgen.tar.gz -C nexus
+ls nexus
+cat nexus/1_seqgen1.nex
+less -S nexus/1_seqgen1.nex
+```
+
+It looks like this,
+showing only 6 taxa and 500 bp (for faster analyses during the workshop)
+-- and yes these data were simulated:
 <!-- <br><img src="screenshots/locus1.png" width="403"> -->
 
     #NEXUS
@@ -47,6 +62,15 @@ showing only 6 taxa and 500 bp (for faster analyses during the workshop):
     4 TTCAAACGGGTAATCATACTTATCGATTATAAGCATCATACATGATATGGTTGTTTGCTGATGATTTCTTAGCTATCAAAGGCATTATAGTGTGCATGTGCCGTCAGACCCGCCTATTATAGAACTATGTAGATAATGGGGGCCAGTACAACTCCCTACCGATTGAATCTTATAATGGTGAATGATGTTAACGCTCTATTGAATTGTCTTTCAAGCATAAGGGCTTTAGATAGACTAATCTAGCTTTAATTCACTCTAGTAGAAGCTTACGTTTTAATCAATCGTTAACACATTGTCGATCAATTTCAACACACACTGTTCAATACCTTGGATCTATAAAATCCATGGGTACACAACATTTGTTGTTTCTGCTTGTATACCCTGGTGAATGGCGTTAGGTTTCCAGAGTAATCTGCCAGCTACACGTATCGTGAACGGCTATGTCGATAGCGGACAAGTTCTTACGTCTAGAATCGTAGTACCGCCATTCCCAGGTGAAG
         ;
     END;
+
+now go back to the main folder for the 30-gene data, because later analyses
+will start from there:
+
+```bash
+$ cd ..
+$ pwd
+/class/cane/pnwiki/data_results/baseline.gamma0.3_n30
+```
 
 Next:
 [gene trees with MrBayes](https://github.com/crsl4/PhyloNetworks.jl/wiki/Gene-Trees:-MrBayes)

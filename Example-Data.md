@@ -6,7 +6,14 @@ There are two ways to download the input data files:
   `git clone https://github.com/crsl4/PhyloNetworks.jl.wiki.git`
 
   The repository will appear as a directory named `PhyloNetworks.jl.wiki`.
-  Inside, you should find a directory `data_results`.
+  Inside, you should find a directory `data_results`:
+
+  ```
+  cd PhyloNetworks.jl.wiki
+  ls
+  cd data_results
+  ls
+  ```
 
 - or download and uncompress a tarball:
   [.zip](http://www.stat.wisc.edu/~ane/PhyloNetworks/data_results.zip)

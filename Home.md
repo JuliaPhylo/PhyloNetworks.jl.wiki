@@ -33,7 +33,8 @@ between the species in the alignments
     - summarize all quartet concordance factors (CFs)
     - estimate a species tree using Quartet MaxCut
 
-    We will also cover an alternative pipeline to
+    We will *not* cover an alternative pipeline
+    (which you could use outside the workshop) to
 
     - analyze each locus with RAxML, including bootstrap
     - estimate a species tree with ASTRAL
