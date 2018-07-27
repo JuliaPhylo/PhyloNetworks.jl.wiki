@@ -35,9 +35,9 @@ Appending MrBayes block to each gene... done.
 
 Job server successfully created.
 
-  Analyses complete: 300/300.
+  Analyses complete: 30/30.
   All connections closed.
-Total execution time: 1 hour, 9 minutes, 43 seconds.
+Total execution time: 46 seconds.
 ```
 
 If a cluster is available with different machines, analyses can be parallelized
@@ -51,19 +51,14 @@ This file might look like this:
 The script created a new directory named `mb-output` (like we asked above),
 which contains a compressed tarball of all MrBayes output: `mb-output/1_seqgen.mb.tar`
 ```
-$ ls
-input	mb-output
-
 $ ls mb-output/
 1_seqgen.mb.tar	1_seqgen.tar.gz
 
-$ tar -ztf mb-output/1_seqgen.mb.tar
-1_seqgen10.nex.tar.gz
-1_seqgen11.nex.tar.gz
+$ tar -tf mb-output/1_seqgen.mb.tar
 1_seqgen12.nex.tar.gz
-1_seqgen13.nex.tar.gz
+1_seqgen11.nex.tar.gz
+1_seqgen10.nex.tar.gz
 ...
-1_seqgen6.nex.tar.gz
 1_seqgen7.nex.tar.gz
 1_seqgen8.nex.tar.gz
 1_seqgen9.nex.tar.gz
