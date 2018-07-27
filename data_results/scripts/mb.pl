@@ -376,7 +376,7 @@ while ((!defined($total_connections) || $closed_connections != $total_connection
 
 						# Obtain a file lock on archive so another process doesn't simultaneously try to add to it
 						open(my $mb_archive_file, "<", "../$mb_archive");
-						flock($mb_archive_file, LOCK_EX) || die "Could not lock '$mb_archive_file': $!.\n";
+						flock($mb_archive_file, LOCK_SH) || die "Could not lock '$mb_archive_file': $!.\n";
 
 						# Add completed gene
 						system("tar", "rf", "../$mb_archive", $completed_gene);
