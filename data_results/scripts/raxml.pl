@@ -117,20 +117,21 @@ if ($convertphylip) {
     open my $FHo, ">", $oufn or die "can't open PHYLIP gene sequence file";
     while (<$FHi>){
 	  if ($read){
-	    if (/^\s*;/){ last; }
-        if ($removeNames){
-            if (/^[^\s]+\s+(.*)/) { print $FHo "$1\n"; }
-        } else {                    print $FHo $_;
-            $nReadNames++;
-            if ($nReadNames == $ntax){ $removeNames = 1; }
-        }
+	    if (/^\s*;/){ last; } # end of alignment
+	    if (/^\s*$/){ next; } # ommit blank lines: RAxML doesn't like them
+	    if ($removeNames){
+	        if (/^[^\s]+\s+(.*)/) { print $FHo "$1\n"; }
+	    } else {                    print $FHo $_;
+	        $nReadNames++;
+	        if ($nReadNames == $ntax){ $removeNames = 1; }
+	    }
 	  }
 	  if ($read==0){
-	    if (/ntax=(\d+)/i){
+	    if (/ntax\s*=\s*(\d+)/i){
 	    	$ntax = $1;
 	    	print $FHo " $ntax ";
 	    }
-	    if (/nchar=(\d+)/i){
+	    if (/nchar\s*=\s*(\d+)/i){
 		    $nchar = $1;
 		    if ($ntax==0){ print "problem in file $infn: found nchar before ntax\n"}
 		    print $FHo "$nchar\n";
