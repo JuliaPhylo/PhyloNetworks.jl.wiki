@@ -17,10 +17,10 @@ The negative log pseudolikelihood score is an attribute of the network object:
 ```julia
 scores = [net0.loglik, net1.loglik, net2.loglik]
 using RCall
-R"pdf"("h.pdf", width=4, height=4)
-R"plot"(x=0:2, y=scores, var"type"="b", xlab="number of hybridizations h",
-        ylab="network score")
-R"dev.off()"
+R"pdf"("score-vs-h.pdf", width=4, height=4);
+R"plot"(x=0:2, y=scores, type="b", xlab="number of hybridizations h",
+        ylab="network score");
+R"dev.off"();
 ```
 
 Below are examples from 2 different data sets.

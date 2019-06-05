@@ -1,8 +1,8 @@
-Welcome to the PhyloNetwork software workshop!
 This site has material for a software workshop on
-phylogenetic networks
-at the 2018 [MBL](https://molevol.mbl.edu/index.php/Main_Page)
-workshop on molecular evolution
+phylogenetic networks,
+used at the 2018 & 2019 [MBL](https://molevol.mbl.edu/index.php/Main_Page)
+workshop on molecular evolution,
+<!-- also at the 2019 [Midwest](https://phylosdd.github.io/MidwestPhylo2019/) Phylogenetics Workshop -->
 (earlier version for a [2016 workshop](http://tandy.cs.illinois.edu/symposium-2016.html)).
 It covers steps to go from a bunch of multiple alignments
 (aligned gene sequences, or loci) to a phylogenetic network displaying the relationships
@@ -55,7 +55,7 @@ between the species in the alignments
      to explain the quartet concordance factors
    - identify taxa involved in outlier quartets
 
-## Set-up
+## Set-up for MBL workshop
 
 Software was installed on the MBL cluster, but you need to load the corresponding
 module. Also, to get plotting windows popping up on your local machine, log into

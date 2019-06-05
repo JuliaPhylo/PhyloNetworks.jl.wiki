@@ -80,7 +80,8 @@ We can also change the root placement to a different edge or node, or to an outg
 ```julia
 rootatnode!(net,"A")
 # R"pdf"("plot2.pdf", width=3, height=3) # uncomment to save as pdf
-plot(net, :R)
+R"par"(mar=[0.5,0.5,0.5,0.5]);           # to reduce margins in next plot
+plot(net, :R, showEdgeNumber=true)
 # R"dev.off"
 ```
 

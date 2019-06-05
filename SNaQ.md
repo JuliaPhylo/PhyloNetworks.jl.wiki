@@ -51,6 +51,7 @@ We want to continue with `hmax=2`, but faster. Let's tell Julia to
 use multiple processors. When we do so, `snaq!` will send its different
 runs to different processors. The screen output is a little different.
 ```julia
+using Distributed
 addprocs(4) # tells Julia to add 4 worker cores
 @everywhere using PhyloNetworks # tells these cores to load the PhyloNetworks package for themselves
 net2 = snaq!(net1, buckyCF, hmax=2, filename="snaq/net2_bucky", seed=789) # different runs will be sent to different cores
@@ -74,7 +75,7 @@ again, if a plot window didn't pop up, an alternative is to save the plot
 as a pdf and open it outside of julia:
 
 ```julia
-R"pdf"("plot3-net1.pdf", width=3, height=3);
+R"pdf"("plot3-net0.pdf", width=3, height=3);
 plot(net0, :R);
 R"dev.off()";
 ```
@@ -84,8 +85,9 @@ This is okay, because SNaQ infers an *unrooted* (or rather, semi-rooted)
 network. Let's reroot all of our networks with our outgroup.
 
 ```julia
-# R"pdf"("plot4-net012.pdf", width=3, height=8); # to save as pdf if needed
-# R"layout(matrix(1:3,1,3))"; # to have a panel of 3 plots in 1 figure
+# R"pdf"("plot4-net012.pdf", width=8, height=3); # to save as pdf if needed
+R"layout(matrix(1:3,1,3))"; # to have a panel of 3 plots in 1 figure
+R"par"(mar=[0.1,0.1,0.1,0.5]);
 rootatnode!(net0, "6")
 plot(net0, :R);
 rootatnode!(net1, "6")
@@ -99,8 +101,9 @@ The minor hybrid edge crosses other edges, so let's rotate the top/down
 sisters to make the plot nicer. First, we need to know the number of
 the node around which we want to rotate edges.
 ```julia
-# R"pdf"("plot5-net1.pdf", width=3, height=8); # to save as pdf if needed
-# R"layout(matrix(1:3,1,3))";                  # for 3 plots in 1 figure
+# R"pdf"("plot5-net1.pdf", width=8, height=3); # to save as pdf if needed
+R"layout"([1 2 3]);  # for 3 plots in 1 figure. [1 2 3] is a 1x3 matrix (of plots here)
+R"par"(mar=[0.1,0.1,0.1,0.5]);
 plot(net1, :R, showNodeNumber=true);
 rotate!(net1, -3)
 plot(net1, :R);
@@ -189,16 +192,19 @@ Recall:
   (more [here](http://crsl4.github.io/PhyloNetworks.jl/latest/man/fixednetworkoptim/#candidate-networks-compatible-with-a-known-outgroup)).
   ```julia
   vnet = readMultiTopology("snaq/net1_bucky.networks")
-  # R"pdf"("plot6-boot.pdf", width=3, height=8); # to save as pdf if needed
-  # R"layout(matrix(1:3,1,3))";
   plot(vnet[1], :R) # best network
   rootatnode!(vnet[1],"6")
   rootatnode!(vnet[2],"6")
-  plot(vnet[1], :R)
-  plot(vnet[2], :R)
-  # R"dev.off()";
+  # R"pdf"("plot6-boot.pdf", width=6, height=3); # to save as pdf if needed
+  R"layout"([1 2]); # [1 2] is a 1x2 matrix. [1,2] is a vector of length 2
+  R"par"(mar=[0.1,0.1,0.1,0.5]);
+  plot(vnet[1], :R);
+  plot(vnet[2], :R);
+  #R"dev.off"();
   ```
-  to see their likelihood scores of these alternative networks:
+  looking at the plots: the difference between the best and second-scoring
+  networks is the direction of gene flow.
+  To see the likelihood scores of these alternative networks:
   ```julia
   ; less snaq/net1_bucky.networks
   ; grep -Eo "with -loglik [0-9]+.[0-9]+" snaq/net1_bucky.networks
