@@ -70,6 +70,8 @@ with γ<0.5) from the reference network and from each bootstrap network,
 and then count the number of times a given edge appears in the bootstrap trees.
 ```julia
 BSe_tree, tree1 = treeEdgesBootstrap(bootnet,net1)
+show(BSe_tree, allrows=true)
+BSe_tree[BSe_tree[:proportion] .< 1.0, :]
 ```
 where `tree1` is the major tree in `net1` (the best network estimated with the original data)
 and `BSe_tree` is a data frame with the bootstrap support that each tree **e**dge is found
@@ -221,6 +223,7 @@ for the replicates in which the same hybrid edges are found as in the best netwo
 BSgam # array of gamma values
 minimum(BSgam[:,2])
 maximum(BSgam[:,2])
+using Statistics
 mean(BSgam[:,2])
 std(BSgam[:,2])
 ```
