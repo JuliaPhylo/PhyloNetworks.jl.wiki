@@ -24,6 +24,40 @@ between the species in the alignments
 - [TICR test](https://github.com/crsl4/PhyloNetworks.jl/wiki/TICR-test:-tree-versus-network%3F):
   is a population tree with ILS sufficient (vs network)?
 
+## Set-up
+
+### locally
+
+- [Download](https://julialang.org) julia and
+  follow instructions to install julia
+- Install the necessary packages: open julia then type
+    ```julia
+    using Pkg # to use functions that manage packages
+    Pkg.add("PhyloNetworks") # to download & install package PhyloNetworks
+    Pkg.add("PhyloPlots")
+    Pkg.add("RCall")      # packaage to call R from within julia
+    Pkg.add("CSV")        # to read from / write to text files, e.g. csv files
+    Pkg.add("DataFrames") # to create & manipulate data frames
+    using PhyloNetworks   # may take some time: pre-compiles functions in that package
+    using PhyloPlots
+    ```
+    and close julia.
+
+### for MBL workshop
+
+Software was installed on the MBL cluster, but you need to load the corresponding
+module. Also, to get plotting windows popping up on your local machine, log into
+the cluster with the `-X` option:
+
+```bash
+ssh -X username@class-xx.jbpc-np.mbl.edu
+xclock
+module load phylonetworks
+```
+
+xclock should open a small window with the clock: just check that you get it.
+You can close it then.
+
 ## more details
 
 - [TICR](https://github.com/nstenz/TICR) pipeline
@@ -54,18 +88,3 @@ between the species in the alignments
    - test if a population tree with the coalescent (ILS only) is adequate
      to explain the quartet concordance factors
    - identify taxa involved in outlier quartets
-
-## Set-up for MBL workshop
-
-Software was installed on the MBL cluster, but you need to load the corresponding
-module. Also, to get plotting windows popping up on your local machine, log into
-the cluster with the `-X` option:
-
-```bash
-ssh -X username@class-xx.jbpc-np.mbl.edu
-xclock
-module load phylonetworks
-```
-
-xclock should open a small window with the clock: just check that you get it.
-You can close it then.
