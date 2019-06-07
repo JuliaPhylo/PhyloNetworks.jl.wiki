@@ -1,4 +1,5 @@
-## Data
+Data
+----
 
 We switch data for this section, to use a larger network
 with more taxa: on *Xiphophorus* fishes from
@@ -10,7 +11,8 @@ More specifically, download
   data on sword index and female preference for a sword,
   originally from [Cui et al. (2013)](https://doi.org/10.1111/evo.12099).
 
-## Preparation
+Preparation
+-----------
 
 If not done already, load the packages needed for this analysis:
 ```julia
@@ -46,7 +48,8 @@ The function above should work fairly generically.
 Here, it tells us that
 "taxon Xnezahualcoyotl (row 19) not found in network".
 
-## Ancestral state prediction
+Ancestral state prediction
+--------------------------
 
 sword index:
 ```julia
@@ -68,7 +71,8 @@ plot(net3, :R, nodeLabel=predintPlot(AS_fp), useEdgeLength=true, xlim=[-3,26]);
 extrema(skipmissing(dat[:preference]))
 ```
 
-## Phylogenetic signal: Pagel's lambda
+Phylogenetic signal: Pagel's lambda
+-----------------------------------
 
 ```julia
 lambda_si = phyloNetworklm(@formula(sword_index ~ 1), dat, net3, model="lambda")
@@ -86,7 +90,8 @@ fit_BM = phyloNetworklm(@formula(sword_index ~ preference), dat, net3)
 fit_λ  = phyloNetworklm(@formula(sword_index ~ preference), dat, net3, model="lambda")
 ```
 
-## Transgressive evolution
+Transgressive evolution
+-----------------------
 
 ```julia
 regNet = regressorHybrid(net3)
