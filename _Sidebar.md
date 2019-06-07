@@ -16,5 +16,5 @@ PhyloNetworks Workshop
   - [bootstrap analysis](https://github.com/crsl4/PhyloNetworks.jl/wiki/Bootstrap-analysis)
 - [TICR test](https://github.com/crsl4/PhyloNetworks.jl/wiki/TICR-test:-tree-versus-network%3F):
   is a population tree with ILS sufficient (vs network)?
-- [Continuous trait](https://github.com/crsl4/PhyloNetworks.jl/wiki/Continuous-trait-evolution.md)
+- [Continuous trait](https://github.com/crsl4/PhyloNetworks.jl/wiki/Continuous-trait-evolution)
   evolution on a network
