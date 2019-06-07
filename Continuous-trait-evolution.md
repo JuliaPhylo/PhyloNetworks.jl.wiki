@@ -44,7 +44,7 @@ for i in reverse(1:nrow(dat))
     end
 end
 ```
-The function above should work fairly generically.
+The snippet above should work fairly generically.
 Here, it tells us that
 "taxon Xnezahualcoyotl (row 19) not found in network".
 
