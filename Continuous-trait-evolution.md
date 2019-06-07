@@ -35,7 +35,7 @@ taxa_net = tipLabels(net3) # extract list of taxa
 Next, we will delete the rows in the trait data,
 for the taxa that are missing in the tree.
 ```julia
-dat = CSV.read("xiphophorus_morphology_Cui_etal_2013.csv")[:,:]
+dat = CSV.read("xiphophorus_morphology_Cui_etal_2013.csv", copycols=true)
 for i in reverse(1:nrow(dat))
     j = findfirst(isequal(dat[:tipNames][i]), taxa_net)
     if j==nothing # taxon not found in network
