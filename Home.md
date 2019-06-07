@@ -38,6 +38,7 @@ between the species in the alignments
     Pkg.add("RCall")      # packaage to call R from within julia
     Pkg.add("CSV")        # to read from / write to text files, e.g. csv files
     Pkg.add("DataFrames") # to create & manipulate data frames
+    Pkg.add("StatsModels")# for regression formulas
     using PhyloNetworks   # may take some time: pre-compiles functions in that package
     using PhyloPlots
     ```
