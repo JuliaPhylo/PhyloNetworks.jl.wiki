@@ -42,7 +42,7 @@ or
 astraltree = readMultiTopology("astral/astral.tre")[102] # main tree with BS as node labels
 ```
 
-Estimate the best network from bucky's quartet CF and `hmax` number of hybridizations:
+Estimate the best network from bucky's quartet CF and `hmax` number of hybridizations (make sure to have a folder called `snaq` in the working directory):
 ```julia
 net0 = snaq!(tre,  buckyCF, hmax=0, filename="snaq/net0_bucky", seed=123)
 net1 = snaq!(net0, buckyCF, hmax=1, filename="snaq/net1_bucky", seed=456)
