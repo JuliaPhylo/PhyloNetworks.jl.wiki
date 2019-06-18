@@ -136,7 +136,7 @@ There are also trees from the second independent run:
 less -S 1_seqgen1.nex/1_seqgen1.nex.run2.t
 ```
 
-We won't be using it (because we will using the full list of all sampled trees),
+We won't be using it (because we will be using the full list of all sampled trees),
 but we do have 50% majority rule consensus tree from the posterior distribution:
 
 ```
