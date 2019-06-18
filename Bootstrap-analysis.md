@@ -17,7 +17,7 @@ Bootstrap analysis
 
 ```julia
 # bootstrap from bucky's credibility intervals for CFs
-using CSV
+using CSV, DataFrames
 buckyDat = CSV.read("bucky-output/1_seqgen.CFs.csv") # names like: CF12.34, CF12.34_lo etc.
 rename!(buckyDat, Symbol("CF12.34") => :CF12_34)     # bootsnaq requires these colunm names
 rename!(x -> Symbol(replace(String(x), "." => "_")), buckyDat) # do all in one go
