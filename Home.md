@@ -42,7 +42,7 @@ between the species in the alignments
     using PhyloNetworks   # may take some time: pre-compiles functions in that package
     using PhyloPlots
     ```
-    and close julia.
+    and close julia with `exit()`.
 
 ### for MBL workshop
 
@@ -58,6 +58,8 @@ module load phylonetworks
 
 xclock should open a small window with the clock: just check that you get it.
 You can close it then.
+
+You can open julia by typing `julia` in the terminal.
 
 ## more details
 
