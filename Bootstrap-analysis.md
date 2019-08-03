@@ -21,7 +21,7 @@ using CSV, DataFrames
 buckyDat = CSV.read("bucky-output/1_seqgen.CFs.csv") # names like: CF12.34, CF12.34_lo etc.
 rename!(buckyDat, Symbol("CF12.34") => :CF12_34)     # bootsnaq requires these colunm names
 rename!(x -> Symbol(replace(String(x), "." => "_")), buckyDat) # do all in one go
-bootnet = bootsnaq(net0, buckyDat, hmax=1, nrep=25, runs=3,
+bootnet = bootsnaq(net0, buckyDat, hmax=1, nrep=50, runs=3,
                    filename="snaq/bootsnaq1_buckyCI")
 ```
 or
