@@ -38,6 +38,8 @@ In the previous sections we fitted a tree or a network to these quartet CFs. We 
 visualize the fit of the best tree (`net0`), or the fit of the best network with 1 reticulation
 (`net1`) like this.
 
+In julia:
+
 ```julia
 buckyCF = readTableCF("bucky-output/1_seqgen.CFs.csv") # read observed quartet CF
 net0b = readTopology("snaq/net0_bucky.out") # tree estimated earlier with snaq!
