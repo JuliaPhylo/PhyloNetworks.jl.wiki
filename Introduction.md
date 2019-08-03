@@ -117,7 +117,7 @@ To change the directory used by julia in a session, say to a folder named
 
 ```julia
 homedir()  # just to show the command homedir() to extract the path to your home directory
-cd("$(homedir())/Desktop/tutorial") # changes the working directory
+cd("$(homedir())/PhyloNetworks.jl.wiki/data_results/baseline.gamma0.3_n30") # changes the working directory
 pwd()      # just to check: print working directory
 ```
 
