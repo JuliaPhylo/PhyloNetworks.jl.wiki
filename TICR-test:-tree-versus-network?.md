@@ -261,10 +261,10 @@ edgelabels(round(astraltree$edge.length,3), frame="none", adj=c(0.5,0))
 We can repeat the same procedure to read in the species tree from PhyloNetworks,
 but this time we keep the very first tree read from the output file:
 ```r
-snaqtree = read.tree("snaq/net0_bucky.out")[[1]]
-snaqtree = root(snaqtree, "15")
-plot(snaqtree, use.edge.length=F)
-edgelabels(round(snaqtree$edge.length,3), frame="none", adj=c(0.5,0))
+##snaqtree = read.tree("snaq/net0_bucky.out")[[1]] ## we get error now, ignore for now!
+##snaqtree = root(snaqtree, "15")
+##plot(snaqtree, use.edge.length=F)
+##edgelabels(round(snaqtree$edge.length,3), frame="none", adj=c(0.5,0))
 ```
 <br><img src="screenshots/treesnaq.png" width="600">
 
