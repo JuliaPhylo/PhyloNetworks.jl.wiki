@@ -11,7 +11,7 @@ More specifically, download
   data on sword index and female preference for a sword,
   originally from [Cui et al. (2013)](https://doi.org/10.1111/evo.12099).
 
-  The files are also in `data_results/cont-traits`.
+The files are also in `data_results/cont-traits`.
 
 Preparation
 -----------
