@@ -52,12 +52,13 @@ use multiple processors. When we do so, `snaq!` will send its different
 runs to different processors. The screen output is a little different.
 ```julia
 using Distributed
-addprocs(4) # tells Julia to add 4 worker cores
+addprocs(2) # tells Julia to add 2 worker cores
 @everywhere using PhyloNetworks # tells these cores to load the PhyloNetworks package for themselves
-net2 = snaq!(net1, buckyCF, hmax=2, filename="snaq/net2_bucky", seed=789) # different runs will be sent to different cores
+net2 = snaq!(net1, buckyCF, hmax=2, filename="snaq/net2_bucky", seed=789, runs=5) # different runs will be sent to different cores
 ```
 
-By default, each optimization will do 10 runs (`runs=10`).
+By default, each optimization will do 10 runs (`runs=10`), but we choose `runs=5`
+for speed in the tutorial.
 To estimate the best network from raxml's gene trees, the command is the same,
 except for the input data (and perhaps for the output file where we want
 the results to do):
