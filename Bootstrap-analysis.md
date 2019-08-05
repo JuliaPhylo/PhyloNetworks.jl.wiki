@@ -199,7 +199,6 @@ plot(net1, :R, edgeLabel=BSn[BSn[:BS_hybrid].>0, [:edge,:BS_hybrid]]);
 
 This means that taxon "3" is a hybrid clade in 93% of bootstrap networks;
 clade "3,4" is a hybrid clade in 2% of bootstrap networks,
-clade "5,6" is a hybrid clade in 3% of bootstrap networks
 and taxon "5" in 2% of bootstrap networks.
 To get full information on other potential hybrid clades that do not appear
 as clades in the network, or on clades that appear as minor or major sisters:
