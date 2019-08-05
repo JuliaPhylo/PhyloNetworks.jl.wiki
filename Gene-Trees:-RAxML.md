@@ -57,22 +57,27 @@ BSlistfiles		astral.screenlog	astral.tre
 
 Note: the `astral` command in the script
 **assumes that there is a single individual per species**.
+
 If your data has multiple alleles or individual per species, ASTRAL will need
 to be given a mapping file, to know which individuals map to which species.
-In this case, we can run `raxml.pl` without the final `astral` step:
+In this case, we can run `raxml.pl` without the final `astral` step (option `--nodoastral`), 
+and then run ASTRAL separatedly with a specific mapping file.
+
+That is, if your data has multiple alleles, you would run `raxml.pl` without the 
+final `astral` step:
 ```shell
 ../scripts/raxml.pl --seqdir=input/nexus --raxmldir=raxml --nodoastral > mylog 2>&1 &
 ```
 
-The script will still print at the end of its log file which ASTRAL command
-it would have run, but did not actually run:
+The `raxml.pl` script will print at the end of its log file the specific ASTRAL command
+(which has the appropriate path to the input files for ASTRAL) that you would need to run next:
 ```bash
 $ tail -n 2 raxml/raxml.pl.log
 astral could be run with:
 java -jar astral -i raxml/besttrees.tre -b astral/BSlistfiles -r 100 -o astral/astral.tre > astral/astral.screenlog 2>&1
 ```
-Copy this command (which has the appropriate path to the input files for ASTRAL),
-and add to it the option that gives the mapping file. Then just run it 'by hand'.
+You will need to modify this command by adding to it the option that gives the 
+mapping file.
 
 In our example, we had a single individual per species, so the ASTRAL command
 that the script ran was just what we needed. In the output `.tre` file,
