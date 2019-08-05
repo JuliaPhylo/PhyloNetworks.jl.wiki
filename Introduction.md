@@ -82,7 +82,7 @@ rootatnode!(net,"A")
 # R"pdf"("plot2.pdf", width=3, height=3) # uncomment to save as pdf
 R"par"(mar=[0.5,0.5,0.5,0.5]);           # to reduce margins in next plot
 plot(net, :R, showEdgeNumber=true)
-# R"dev.off"
+# R"dev.off"()
 ```
 
 Warning: we need to be careful with the placement of the root, because
