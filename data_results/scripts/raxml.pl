@@ -165,8 +165,9 @@ for my $ig (0 .. $#genes){
     my $oufn = "${generoots[$ig]}";
     my $str = "$raxml  -T $numCores -m GTRGAMMA --HKY85  -f a -N $numboot";
     # -f a: rapid bootstrap + search for best ML tree
-    $str .= " -p " . int(rand(10000)); # seed for randomized stepwise addition
-    $str .= " -x " . int(rand(10000)); # seed for rapid bootstrapping
+    # seeds: RAxML will fail with almost no info if a seed is 0
+    $str .= " -p " . (int(rand(10000))+1); # seed for randomized stepwise addition
+    $str .= " -x " . (int(rand(10000))+1); # seed for rapid bootstrapping
     $str .= " -s $infn -n $oufn";      # input/output file names
     print FHlog "starting RAxML for gene $ig...\n";
     print FHlog "$str\n";
@@ -185,6 +186,14 @@ close FHlog;
 
 # delete info files created by raxml
 `rm $raxmldir/RAxML_info\.*`;
+
+# delete ".reduced" files created by RAxML for genes with duplicated sequences
+my $nreduced=`ls $seqdir | grep ".reduced" | wc -l`; # number of ".reduced" files
+$nreduced =~ s/^\s*|\s*$//g; # rm leading & trailing spaces: get the number only
+if ($nreduced){
+    print "RAxML created $nreduced reduced alignment files: removing them\n";
+    `rm $seqdir/*.reduced`;
+}
 
 # create directory to contain the bootstrap trees for all genes: 1 file per gene
 my $bootpath = "$raxmldir/bootstrap";
