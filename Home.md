@@ -28,6 +28,9 @@ between the species in the alignments
 
 ### locally
 
+- Download [BUCKy](http://pages.stat.wisc.edu/~ane/bucky/index.html)
+- Download [TICR](https://github.com/nstenz/TICR)
+- Download [MrBayes](http://nbisweden.github.io/MrBayes/)
 - [Download](https://julialang.org) julia and
   follow instructions to install julia
 - Install the necessary packages: open julia then type
