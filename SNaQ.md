@@ -48,12 +48,12 @@ net0 = snaq!(tre,  buckyCF, hmax=0, filename="snaq/net0_bucky", seed=123)
 net1 = snaq!(net0, buckyCF, hmax=1, filename="snaq/net1_bucky", seed=456)
 ```
 We want to continue with `hmax=2`, but faster. Let's tell Julia to
-use multiple processors. When we do so, `snaq!` will send its different
+use multiple threads to parallelize individual runs. We can check the number of threads available on our machine by using `sysctl -n hw.ncpu` on OSX, while either `nproc` or `lscpu` should work on Linux; we will assume our machine has only two threads available. When we do so, `snaq!` will send its different
 runs to different processors. The screen output is a little different.
 ```julia
 using Distributed
-addprocs(2) # tells Julia to add 2 worker cores
-@everywhere using PhyloNetworks # tells these cores to load the PhyloNetworks package for themselves
+addprocs(2) # tells Julia to add 2 threads
+@everywhere using PhyloNetworks # tells these threads to load the PhyloNetworks package for themselves
 net2 = snaq!(net1, buckyCF, hmax=2, filename="snaq/net2_bucky", seed=789, runs=5) # different runs will be sent to different cores
 ```
 
