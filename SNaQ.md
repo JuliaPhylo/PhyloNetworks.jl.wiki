@@ -48,7 +48,7 @@ net0 = snaq!(tre,  buckyCF, hmax=0, filename="snaq/net0_bucky", seed=123)
 net1 = snaq!(net0, buckyCF, hmax=1, filename="snaq/net1_bucky", seed=456)
 ```
 We want to continue with `hmax=2`, but faster. Let's tell Julia to
-use multiple threads to parallelize individual runs. We can check the number of threads available on our machine by using `sysctl -n hw.ncpu` on OSX, while either `nproc` or `lscpu` should work on Linux; we will assume our machine has only two threads available. When we do so, `snaq!` will send its different
+use multiple threads to parallelize individual runs. We can check the number of threads available on our machine by using the command `sysctl -n hw.ncpu` on the OSX terminal, while either `nproc` or `lscpu` should work on the Linux terminal; we will assume our machine has only two threads available. When we do so, `snaq!` will send its different
 runs to different processors. The screen output is a little different.
 ```julia
 using Distributed
