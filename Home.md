@@ -30,6 +30,7 @@ between the species in the alignments
 
 - Download [BUCKy](http://pages.stat.wisc.edu/~ane/bucky/index.html)
 - Download [TICR](https://github.com/nstenz/TICR)
+- Download [QuartetMaxCut](http://research.haifa.ac.il/%7Essagi/software/QMCN.tar.gz)
 - Download [MrBayes](http://nbisweden.github.io/MrBayes/)
 - [Download](https://julialang.org) julia and
   follow instructions to install julia
