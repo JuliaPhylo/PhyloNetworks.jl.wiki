@@ -107,8 +107,8 @@ arrange the fit to the 2 networks (h=0 and h=1) in a "long" format, and plot
 it within Julia but via R and ggplot.
 
 ```julia
-fitCF0[:h] = 0
-fitCF1[:h] = 1
+fitCF0[:, :h] = zeros(Int64, size(fitCF0, 1))
+fitCF1[:, :h] = ones(Int64, size(fitCF1, 1))
 fitCF = vcat(fitCF0, fitCF1)
 fitCF
 ```
