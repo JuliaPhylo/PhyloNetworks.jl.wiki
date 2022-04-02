@@ -75,7 +75,7 @@ the CFs expected under a species tree, and the CFs expected under a network with
 ```julia
 using DataFrames
 fitCF = rename(fitCF0, :expCF => :expCF_net0); # rename column "expCF" to "expCF_net0"
-fitCF[:expCF_net1] = fitCF1[:expCF];         # add new column "expCF_net1"
+fitCF[!,:expCF_net1] = fitCF1[!,:expCF];         # add new column "expCF_net1"
 using CSV
 CSV.write("snaq/fittedCF.csv", fitCF)        # export to .csv file
 ```
@@ -320,6 +320,7 @@ observed 13.00 92.0 57.00 1203.0
 expected 13.65 54.6 68.25 1228.5
 ```
 <br><img src="screenshots/ticrtest_of_astraltree.png" width="800">
+
 Despite the output message, the number of outlier p-values below 0.01
 is just as expected, and there is an excess of outlier p-values between 0.01-0.05.
 
@@ -439,6 +440,36 @@ About half of outliers (47 out 105) involve both taxa 1 and 15,
 44 involve the hybrid taxon 10, and 38 involve both taxa 10 and 11.
 The vast majority of these outlier 4-taxon sets (82 out of 105) involve at least one
 taxon from the group 10-14.
+
+Running TICR on Julia
+---------------------
+
+Note that we can now run the TICR test on julia with the 
+[`QuartetNetworkGoodnessFit.jl`](https://cecileane.github.io/QuartetNetworkGoodnessFit.jl/dev/) package.
+
+```julia
+using QuartetNetworkGoodnessFit, CSV, PhyloPlots
+df = DataFrame(CSV.File("bucky-output/1_seqgen.CFs.csv"))
+dat = df[:,[1,2,3,4,5,8,11]]
+astraltree = readMultiTopology("astral/astral.tre")[102] # main tree with BS as node labels
+rootatnode!(astraltree,"15")
+plot(astraltree,:R, showEdgeLength=true)
+out = ticr!(astraltree,dat,false)
+```
+
+The first entry of the `out` object has the p-value of the overall goodness-of-fit test:
+
+```julia
+julia> out[1]
+2.5095827563325576e-6
+```
+
+This p-value shows that the candidate tree (`astraltree`) is not a good fit to the quartet CFs.
+This is not surprising since the data in `n15.gamma0.30.20.2_n300` 
+corresponds to simulated data from a network with 3 hybridizations, and `astraltree` has 0 hybridizations. 
+
+An explanation of all the output components (as well as input arguments) can be found in the documentation [here](https://cecileane.github.io/QuartetNetworkGoodnessFit.jl/dev/lib/public/#QuartetNetworkGoodnessFit.ticr!-Tuple{HybridNetwork,%20DataFrames.DataFrame,%20Bool}).
+
 
 
 <!-- Script alone:

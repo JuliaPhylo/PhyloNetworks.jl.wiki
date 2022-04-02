@@ -23,10 +23,12 @@ These tutorial files are organized in a directory `data_results/` that has:
 - 6 example data sets, with a separate directory for each.
   These are all simulated data, for which we know the true network.
 
-  - 1 data set has 15 taxa.
-  - 5 data sets have 6 taxa, to run fast during the tutorial. Among those,
-    4 were generated under a network with 1 reticulation and different numbers of genes
-    (from 30 to 1000 genes), and 1 data set was generated under a network with 2 reticulations.
+  - 1 data set has 15 taxa (`n15.gamma0.30.20.2_n300`).
+  - 5 data sets have 6 taxa (`baseline.*` and `n6.gamma0.30.2_n300`), 
+    to run fast during the tutorial. Among those,
+    4 (`baseline.*`) were generated under a network with 1 reticulation and different numbers of genes
+    (from 30 to 1000 genes), and 1 data set was generated under a network with 2 reticulations
+    (`n6.gamma0.30.2_n300`).
 
   These examples will provide ways to look at the effect of the number of taxa, the number
   of genes, and the number of reticulations.

@@ -1,9 +1,8 @@
 This site has material for a software workshop on
 phylogenetic networks,
 used at the 2018 & 2019 [MBL](https://molevol.mbl.edu/index.php/Main_Page)
-workshop on molecular evolution,
+workshop on molecular evolution (earlier version for a [2016 workshop](http://tandy.cs.illinois.edu/symposium-2016.html)).
 <!-- also at the 2019 [Midwest](https://phylosdd.github.io/MidwestPhylo2019/) Phylogenetics Workshop -->
-(earlier version for a [2016 workshop](http://tandy.cs.illinois.edu/symposium-2016.html)).
 It covers steps to go from a bunch of multiple alignments
 (aligned gene sequences, or loci) to a phylogenetic network displaying the relationships
 between the species in the alignments

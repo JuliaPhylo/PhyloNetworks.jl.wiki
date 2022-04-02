@@ -174,7 +174,7 @@ Suggestions
   We can parallize by doing different runs on different cores (or computers).
   If we are on a machine or on a cluster that has many different cores,
   we can ask Julia to use these multiple cores, and `snaq!` will send
-  different runs to different cores, like we did earlier. To do this:
+  different runs to different cores, like we did earlier.
 - For long jobs, run as a script in the terminal: `julia runSNaQ.jl`,
   arguments to the script are passed to Julia as a vector called `ARGS`.
   See the example script `runSNaQ.jl` in the folder `data_results/scripts/`.

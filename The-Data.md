@@ -6,7 +6,7 @@ $ ls input/
 1_seqgen.in	1_seqgen.tar.gz
 ```
 
-`1_seqgen.tar.gz` is a tarball that contains all 30 alignments:
+`1_seqgen.tar.gz` is a tarball that contains all 30 alignments (30 loci):
 ```
 $ tar -ztf input/1_seqgen.tar.gz
 1_seqgen10.nex
