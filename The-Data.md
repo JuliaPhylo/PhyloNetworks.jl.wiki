@@ -71,7 +71,7 @@ will start from there:
 ```bash
 $ cd ..
 $ pwd
-/class/cane/pnwiki/data_results/baseline.gamma0.3_n30
+/home/moleuser/phylo-networks/data_results/baseline.gamma0.3_n30
 ```
 
 Next:
