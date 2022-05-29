@@ -59,6 +59,7 @@ net2 = snaq!(net1, buckyCF, hmax=2, filename="snaq/net2_bucky", seed=789, runs=5
 
 By default, each optimization will do 10 runs (`runs=10`), but we choose `runs=5`
 for speed in the tutorial.
+
 To estimate the best network from raxml's gene trees, the command is the same,
 except for the input data (and perhaps for the output file where we want
 the results to do):
