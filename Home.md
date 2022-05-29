@@ -55,6 +55,13 @@ Login to your particular virtual machine (VM) using the IP address on the sticke
 ssh moleuser@123.456.789.321
 ```
 
+After login, you want to copy the `phylo-networks` in your home directory:
+
+```
+cp -r moledata/phylo-networks ./
+cd phylo-networks
+```
+
 You can open julia by typing `julia` in the terminal.
 
 ## more details
