@@ -54,7 +54,7 @@ This new window might not appear on a remote cluster, if windows are not "forwar
 from the remote machine to the local machine (`X` or `X11` forwarding).  
 A first option is to log out of the machine and `ssh` back into that remote machine
 using the `-X` option, like: `ssh -X moleuser@123.456.789.321`. 
- 
+
 A second alternative is to create a pdf (for example) with the plot, and then go fetch
 that pdf file:
 
@@ -110,7 +110,7 @@ then refer to the
 [PhyloNetworks documentation](http://crsl4.github.io/PhyloNetworks.jl/stable/)
 to install and use PhyloNetworks.
 
-To change the directory used by julia in a session, say to a folder named
+To change the directory used by julia in a session (**warning:** you do not need to do this for the MBL workshop), say to a folder named
 "tutorial" in your "Desktop", you have 2 options.
 
 - quit your session, navigate to the directory and restart julia there.
