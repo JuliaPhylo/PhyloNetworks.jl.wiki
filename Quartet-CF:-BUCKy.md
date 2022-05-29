@@ -22,7 +22,7 @@ The script created a new directory named `bucky-output` (like we asked above), w
 several tarballs (results from MrBayes, mbsum and from bucky)
 ```
 $ ls
-input	bucky-output	mb-output
+astral	bucky-output  input  mb-output	raxml  snaq
 
 $ ls bucky-output/
 1_seqgen.BUCKy.tar  1_seqgen.mb.tar

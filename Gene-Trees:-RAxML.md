@@ -2,6 +2,8 @@ A faster alternative to running MrBayes on each gene and BUCKy is to run instead
 RAxML on each gene (with bootstrap for later use), followed by counting the number
 of gene trees that have each quartet (which will be done within PhyloNetworks).
 
+For MBL workshop, this section is optional.
+
 The advantage of MrBayes+BUCKy is that uncertainty in gene trees is reduced and
 integrated out to estimate quartet concordance factors. But it's slower.
 
@@ -9,10 +11,12 @@ To run RAxML on each gene, we can use the script `raxml.pl` in the `script/` fol
 To do so, still from the data folder `baseline.gamma0.3_n30/`, we first uncompress
 the tarball that has the alignments in nexus format. The script won't do this for us
 unfortunately. Also, to keep (thousands of) files organized, we uncompress these files
-in a folder `nexus/` within our `input/` folder:
+in a folder `nexus/` within our `input/` folder. Note that if you followed the steps in [The Data](https://github.com/crsl4/PhyloNetworks.jl/wiki/The-Data) section, you already created the `input/nexus` folder.
 
-    mkdir input/nexus
-    tar -xzf input/1_seqgen.tar.gz -C input/nexus
+```
+mkdir input/nexus
+tar -xzf input/1_seqgen.tar.gz -C input/nexus
+```
 
 We can then run the script, which is not parallelized by the way and cannot send jobs to a
 cluster (unlike the scripts from TICR).
