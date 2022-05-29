@@ -49,18 +49,11 @@ between the species in the alignments
 
 ### for MBL workshop
 
-Software was installed on the MBL cluster, but you need to load the corresponding
-module. Also, to get plotting windows popping up on your local machine, log into
-the cluster with the `-X` option:
+Login to your particular virtual machine (VM) using the IP address on the sticker attached to the back of your name tag. If, for example, your IP address was 123.456.789.321, you would type the following into the terminal on your local computer (i.e. your laptop) and press the enter key:
 
 ```bash
-ssh -X username@class-xx.jbpc-np.mbl.edu
-xclock
-module load phylonetworks
+ssh moleuser@123.456.789.321
 ```
-
-xclock should open a small window with the clock: just check that you get it.
-You can close it then.
 
 You can open julia by typing `julia` in the terminal.
 
