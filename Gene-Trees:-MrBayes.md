@@ -1,12 +1,10 @@
 We want to analyze each of the 30 loci with MrBayes.
 First, make sure you have MrBayes installed.
-On the MBL cluster, MbBayes is available via the "phylonetworks" module,
-so load it up and check:
+On the MBL cluster:
 
 ```
-$ module load phylonetworks
 $ which mb
-/class/molevol-software/mrbayes-3.2.6/src/mb
+/usr/local/bin/mb
 ```
 
 Next, choose settings for MrBayes: model, prior for branch lengths etc.
@@ -172,7 +170,7 @@ let's navigate back to the main folder for our data:
 ```
 $ cd ../..
 $ pwd
-/class/cane/pnwiki/data_results/baseline.gamma0.3_n30
+/home/moleuser/phylo-networks/data_results/baseline.gamma0.3_n30
 ```
 
 Next: combining gene trees samples to get concordance factors with
