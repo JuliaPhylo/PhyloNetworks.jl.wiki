@@ -53,8 +53,9 @@ Future plots will need to use the same window.
 This new window might not appear on a remote cluster, if windows are not "forwarded"
 from the remote machine to the local machine (`X` or `X11` forwarding).  
 A first option is to log out of the machine and `ssh` back into that remote machine
-using the `-X` option, like: `ssh -X username@class-xx.jbpc-np.mbl.edu`.  
-A second altertive is to create a pdf (for example) with the plot, and then go fetch
+using the `-X` option, like: `ssh -X moleuser@123.456.789.321`. 
+ 
+A second alternative is to create a pdf (for example) with the plot, and then go fetch
 that pdf file:
 
 ```julia
