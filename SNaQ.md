@@ -31,6 +31,15 @@ or
 ```julia
 raxmlCF = readTrees2CF("raxml/besttrees.tre", writeTab=false, writeSummary=false)
 ```
+
+For large files, we can use the alternative (more efficient) code:
+```julia
+trees = readMultiTopology("raxml/besttrees.tre")
+q,t = countquartetsintrees(trees)
+df = writeTableCF(q,t)
+raxmlCF = readTableCF(df)
+```
+
 For the starting topology, the Quartet MaxCut tree is saved in one
 file, whereas the ASTRAL tree is saved at the end of a list of
 bootstrap trees:
