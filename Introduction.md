@@ -121,6 +121,14 @@ homedir()  # just to show the command homedir() to extract the path to your home
 cd("$(homedir())/PhyloNetworks.jl.wiki/data_results/baseline.gamma0.3_n30") # changes the working directory
 pwd()      # just to check: print working directory
 ```
+if you clone the wiki repository, or
+
+```julia
+homedir()  # just to show the command homedir() to extract the path to your home directory
+cd("$(homedir())/moledata/phylo-networks/data_results/baseline.gamma0.3_n30") # changes the working directory
+pwd()      # just to check: print working directory
+```
+if you copied and pasted from the MOLE data folder (for MBL workshop).
 
 If you are going to use the example data, make sure you are inside the
 folder `baseline.gamma0.3_n30`. If you are using your own data, make
