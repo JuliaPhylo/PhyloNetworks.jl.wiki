@@ -2,7 +2,7 @@ A faster alternative to running MrBayes on each gene and BUCKy is to run instead
 RAxML on each gene (with bootstrap for later use), followed by counting the number
 of gene trees that have each quartet (which will be done within PhyloNetworks).
 
-For MBL workshop, this section is optional.
+**For MBL workshop, this section is optional.**
 
 The advantage of MrBayes+BUCKy is that uncertainty in gene trees is reduced and
 integrated out to estimate quartet concordance factors. But it's slower.
