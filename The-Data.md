@@ -1,7 +1,7 @@
 The sequence alignments, one for each gene, are in nexus format and bundled in a tarball.
 We first navigate to the data directory:
 ```
-$ cd baseline.gamma0.3_n30/
+$ cd data_results/baseline.gamma0.3_n30/
 $ ls input/
 1_seqgen.in	1_seqgen.tar.gz
 ```
