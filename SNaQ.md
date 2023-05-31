@@ -23,6 +23,12 @@ Network estimation
 
 SNaQ estimates **unrooted** explicit networks with a maximum pseudolikelihood approach.
 
+Remember you need to load the packages if you are just starting Julia:
+```julia
+using PhyloNetworks
+using PhyloPlots
+```
+
 Read the data into Julia:
 ```julia
 buckyCF = readTableCF("bucky-output/1_seqgen.CFs.csv")
