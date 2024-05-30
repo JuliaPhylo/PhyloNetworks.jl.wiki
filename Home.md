@@ -7,6 +7,8 @@ It covers steps to go from a bunch of multiple alignments
 (aligned gene sequences, or loci) to a phylogenetic network displaying the relationships
 between the species in the alignments
 
+There is another newer [online tutorial](https://solislemuslab.github.io/snaq-tutorial/) created as part of the workshop in the Kew Royal Botanical Gardens: [Methodological Advances in Reticulate Evolution](https://gtiley.github.io/RBG-Networks/about/) taught in November 2023.
+
 ## topics covered
 
 <!-- - [requirements](https://github.com/crsl4/PhyloNetworks.jl/wiki/Workshop-Requirements) -->
