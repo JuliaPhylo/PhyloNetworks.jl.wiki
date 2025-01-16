@@ -10,13 +10,13 @@ the data set in `baseline.gamma0.3_n30`.
 Go to:
 
 - the [data](https://github.com/crsl4/PhyloNetworks.jl/wiki/The-Data)
-- gene trees with [MrBayes](https://github.com/crsl4/PhyloNetworks.jl/wiki/Gene-Trees:-MrBayes)
+- gene trees with [MrBayes](https://github.com/crsl4/PhyloNetworks.jl/wiki/Gene-Trees-MrBayes)
 - combining gene trees samples to get concordance factors:
-  [BUCKy](https://github.com/crsl4/PhyloNetworks.jl/wiki/Quartet-CF:-BUCKy)
+  [BUCKy](https://github.com/crsl4/PhyloNetworks.jl/wiki/Quartet-CF-BUCKy)
 - species tree from quartet CFs:
-  [Quartet MaxCut](https://github.com/crsl4/PhyloNetworks.jl/wiki/Species-tree-from-quartet-CFs:-QMC)
+  [Quartet MaxCut](https://github.com/crsl4/PhyloNetworks.jl/wiki/Species-tree-from-quartet-CFs-QMC)
 - gene trees and species tree with
-  [RAxML](https://github.com/crsl4/PhyloNetworks.jl/wiki/Gene-Trees:-RAxML)
+  [RAxML](https://github.com/crsl4/PhyloNetworks.jl/wiki/Gene-Trees-RAxML)
    & ASTRAL
 
 <!-- change prompt to simplify screen output: export PS1="$ " -->
