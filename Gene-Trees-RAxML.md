@@ -124,5 +124,5 @@ output from RAxML in `mylog`:
     rm mylog
 
 Next: from quartet CFs or gene trees to phylogenetic networks with
-[PhyloNetworks](https://github.com/crsl4/PhyloNetworks.jl/wiki/PhyloNetworks:-estimate-&-plot-phylogenetic-networks).
+[PhyloNetworks](https://github.com/crsl4/PhyloNetworks.jl/wiki/PhyloNetworks-estimate-&-plot-phylogenetic-networks).
 
