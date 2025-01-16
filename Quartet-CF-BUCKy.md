@@ -52,7 +52,7 @@ taxon1  taxon2  taxon3  taxon4  CF12.34               CF12.34_lo          CF12.3
 <!-- for 300 genes: <br><img src="screenshots/CFtable.png" width="800"> -->
 
 This will be the input to
-[SNaQ](https://github.com/crsl4/PhyloNetworks.jl/wiki/PhyloNetworks:-estimate-&-plot-phylogenetic-networks):
+[SNaQ](https://github.com/crsl4/PhyloNetworks.jl/wiki/PhyloNetworks-estimate-&-plot-phylogenetic-networks):
 to estimate a phylogenetic tree or network.
 SNaQ will also need a topology to start the network search,
 like a first estimate of a species tree. We can use a tree from Quartet MaxCut (next step).
@@ -68,4 +68,4 @@ Then run `bucky.pl` like this:
 `bucky.pl my-mbsum.tar.gz -s -o bucky-output`.
 
 Next: get a species tree from quartet CFs with
-[Quartet MaxCut](https://github.com/crsl4/PhyloNetworks.jl/wiki/Species-tree-from-quartet-CFs:-QMC).
+[Quartet MaxCut](https://github.com/crsl4/PhyloNetworks.jl/wiki/Species-tree-from-quartet-CFs-QMC).
