@@ -22,7 +22,7 @@ There is another newer [online tutorial](https://solislemuslab.github.io/snaq-tu
   for network estimation:
   from quartet CFs or gene trees to phylogenetic networks,
   and bootstrap analysis to understand network uncertainty
-- [TICR test](https://github.com/crsl4/PhyloNetworks.jl/wiki/TICR-test-tree-versus-network%3F):
+- [TICR test](https://github.com/crsl4/PhyloNetworks.jl/wiki/TICR-test-tree-versus-network):
   is a population tree with ILS sufficient (vs network)?
 
 ## Set-up
