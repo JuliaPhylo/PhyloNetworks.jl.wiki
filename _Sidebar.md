@@ -14,7 +14,7 @@ PhyloNetworks Workshop
   - [SNaQ](https://github.com/crsl4/PhyloNetworks.jl/wiki/SNaQ)
   - [choice of h](https://github.com/crsl4/PhyloNetworks.jl/wiki/Choice-of-number-of-hybridizations)
   - [bootstrap analysis](https://github.com/crsl4/PhyloNetworks.jl/wiki/Bootstrap-analysis)
-- [TICR test](https://github.com/crsl4/PhyloNetworks.jl/wiki/TICR-test-tree-versus-network%3F):
+- [TICR test](https://github.com/crsl4/PhyloNetworks.jl/wiki/TICR-test-tree-versus-network):
   is a population tree with ILS sufficient (vs network)?
 - [Continuous trait](https://github.com/crsl4/PhyloNetworks.jl/wiki/Continuous-trait-evolution)
   evolution on a network
